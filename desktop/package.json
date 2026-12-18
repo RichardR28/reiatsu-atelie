@@ -1,17 +1,20 @@
 {
   "name": "reiatsu-atelie",
   "productName": "Reiatsu Atelie",
-  "version": "1.13.1",
+  "version": "1.13.2",
   "description": "Reiatsu Atelie - montador de personagens do Reiatsu Online",
   "main": "main.js",
   "author": "Reiatsu Atelie",
   "devDependencies": {
     "@electron/packager": "^20.3.1",
-    "electron": "^33.4.11",
+    "electron": "^45.8.1",
     "resedit": "^3.1.1"
   },
   "repository": "github:RichardR28/reiatsu-atelie",
   "scripts": {
     "start": "electron ."
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

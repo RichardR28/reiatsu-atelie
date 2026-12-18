@@ -18,7 +18,7 @@ Depois de instalado, o botão **Atualizar** no rodapé do menu procura versões 
 2. `git commit -am "vX.Y.Z" && git push` – o GitHub Actions gera o instalador e cria a Release sozinho.
 
 ## Gerar localmente
-Precisa de Python 3, Node 20 e `makensis` (pacote `nsis`):
+Precisa de Python 3, Node 26 (LTS) e `makensis` (pacote `nsis`):
 ```
 cd desktop && npm ci && cd .. && ./scripts/build.sh
 ```
