@@ -683,8 +683,8 @@ function compose(s,d){
   const drawEyes=()=>{if(s.eye&&!full){draw(dst,'eye_'+s.eye+'_sclera',d,{tint:hex(s.sclera)});draw(dst,'eye_'+s.eye+'_iris',d,{tint:hex(s.iris)});draw(dst,'eye_'+s.eye+'_outline',d,{tint:hex(s.outline)});draw(dst,'eye_'+s.eye+'_brow',d,{tint:hc})}};
   if(s.earsBack==='1')drawEars();
   if(s.eyesFront!=='1')drawEyes();
-  const warp=WIDX[s.body]; const items=(Array.isArray(s.wear)?s.wear:Object.values(s.wear||{})).filter(id=>id&&L['cl_'+id]); // order = layering: last on top
-  const fbl=s.race==='fullbringer'?fbLayers(s):[],fbHead=fbl.filter(x=>/head|rikka/.test(x)),fbBody=fbl.filter(x=>!fbHead.includes(x));
+  const warp=WIDX[s.body]; const fbHide=s.race==='fullbringer'&&(FBC[s.fbclass]?.hide||[]).includes(s.fbst||'0'); const items=fbHide?[]:(Array.isArray(s.wear)?s.wear:Object.values(s.wear||{})).filter(id=>id&&L['cl_'+id]); // order = layering: last on top
+  const fbl=s.race==='fullbringer'?fbLayers(s):[],fbHead=fbl.filter(x=>/head|rikka|_cap$/.test(x)),fbBody=fbl.filter(x=>!fbHead.includes(x));
   let mask=null; for(const id of (am?[...items,'@am']:items).concat(fbHead.filter(x=>L['hm_fbr_'+x]).map(x=>'@fb'+x))){const hm=frame(id==='@am'?'amh_'+am:id.startsWith('@fb')?'hm_fbr_'+id.slice(3):'hm_'+id,d);if(hm){if(!mask)mask=new Uint8ClampedArray(96*96*4);for(let i=3;i<mask.length;i+=4)if(hm[i]>mask[i])mask[i]=hm[i]}}
   const tints={t_shirt:s.shirtc,tanktop:s.tankc,pants:s.pantsc};
   let hairDone=false;
@@ -704,7 +704,13 @@ const FBC={sado:{n:'Sado',sk:'Braços do Gigante e do Diabo',st:[['0','Sem Fullb
   note:'No jogo cada parte é uma técnica que você liga e desliga: Braço Direito do Gigante, Perna Direita, Couraça Dual e Máscara Dual evoluem nos Estágios 1 a 3; Braço Esquerdo e Perna Esquerda do Diabo não mudam de estágio. A Pele do Orgulho (nível 85) é a forma completa.'},
  yukio:{n:'Yukio',sk:'Invasores Devem Morrer',st:[['0','Console desligado'],['1','Invasores Devem Morrer'],['2','Invasores Radiais Digitais'],['3','Deus Deste Mundo'],['c','Modo Admin (Completo)']],note:'O primeiro estágio não muda a roupa; fones, manoplas e caneleiras aparecem no segundo (nível 30) e crescem no terceiro (nível 60). O Modo Admin (nível 85) veste o traje de pixels.'},
  tsukishima:{n:'Tsukishima',sk:'Livro do Fim',st:[['0','Livro fechado'],['1','Livro do Fim'],['2','Edição Anotada'],['3','Capítulo Final'],['c','Epílogo (Completo)']],note:'O livro e a lâmina-marcador aparecem como efeito na mão; a roupa muda na Edição Anotada (nível 30), no Capítulo Final (nível 60) e no Epílogo (nível 85), que abre a asa de páginas.'},
- inoue:{n:'Orihime Inoue',sk:'Shun Shun Rikka',st:[['0','Só os grampos'],['1','Shun Shun Rikka'],['c','Rokuten Shishun (Completo)']],note:'Os seis espíritos giram em volta como efeito; o visual de liberação é o mesmo no Rokuten, que só acende os espíritos em carmesim e dourado.'}};
+ inoue:{n:'Orihime Inoue',sk:'Shun Shun Rikka',st:[['0','Só os grampos'],['1','Shun Shun Rikka'],['c','Rokuten Shishun (Completo)']],note:'Os seis espíritos giram em volta como efeito; o visual de liberação é o mesmo no Rokuten, que só acende os espíritos em carmesim e dourado.'},
+ ginjo:{n:'Kūgo Ginjō',sk:'Cruz do Cadafalso',st:[['0','Distintivo guardado'],['1','Cruz do Cadafalso'],['c','Fullbring Avançado']],note:'A Cruz do Cadafalso aparece por cima da roupa. No Fullbring Avançado (nível 85) a roupa some: armadura de ossos branca com pelagem carmesim e as Asas de Aura.',hide:['c']},
+ jackie:{n:'Jackie Tristan',sk:'Botas Sujas',st:[['0','Botas limpas'],['1','Botas Sujas'],['c','Escape Completo']],note:'As botas, caneleiras e o boné aparecem por cima da roupa. No Escape Completo (nível 85) o boné some e os quatro escapamentos cobrem o corpo de piche.'},
+ riruka:{n:'Riruka Dokugamine',sk:'Casa de Bonecas',st:[['0','Pistola guardada'],['1','Casa de Bonecas'],['c','Soberana do Coração Partido']],note:'A Casa de Bonecas veste o visual gótico-pastel por cima da roupa; a Soberana do Coração Partido (nível 85) troca pela armadura carmesim-rosa.'},
+ giriko:{n:'Giriko Kutsuzawa',sk:'O Tempo Não Mente',st:[['0','Relógio no bolso'],['1','O Tempo Não Mente'],['c','Deus do Tempo']],note:'O relógio de engrenagens aparece por cima da roupa; no Deus do Tempo (nível 85) o Giriko vira o Titã e o corpo cresce no jogo.'},
+ moe:{n:'Moe Shishigawara',sk:'Soqueira Jackpot',st:[['0','Soqueira guardada'],['1','Soqueira Jackpot'],['c','Fever Time']],note:'A soqueira dourada aparece sobre a roupa; no Fever Time (nível 85) a roupa some e os raios 777 envolvem o corpo.',hide:['c']},
+ ichigo:{n:'Ichigo Kurosaki',sk:'Distintivo Substituto',st:[['0','Distintivo guardado'],['1','Manto Negro'],['c','Fullbring Completo']],note:'O Manto Negro já esconde a roupa. No Fullbring Completo (nível 85) vem a armadura branca de ossos com o cutelo.',hide:['1','c']}};
 const FBACQ=__FBACQ__;
 const SADO_PARTS=[['rarm','Braço Direito do Gigante'],['rleg','Perna Direita do Gigante'],['torso','Couraça Dual'],['head','Máscara Dual'],['larm','Braço Esquerdo do Diabo'],['lleg','Perna Esquerda do Diabo']];
 function fbLayers(s){const c=s.fbclass,st=s.fbst||'0',o=[];if(st==='0')return o;
@@ -712,6 +718,10 @@ function fbLayers(s){const c=s.fbclass,st=s.fbst||'0',o=[];if(st==='0')return o;
   if(c==='yukio'){if(st==='2'||st==='3')o.push('yukio_release_stage'+st);if(st==='c')o.push('yukio_admin_legs','yukio_admin_top')}
   if(c==='tsukishima'){if(st==='2'||st==='3')o.push('tsukishima_release_stage'+st);if(st==='c')o.push('tsukishima_release_stage3','tsukishima_epilogue_cloak')}
   if(c==='inoue'&&(st==='1'||st==='c'))o.push('inoue_release_rikka');
+  const two={ginjo:[['ginjo_release_scaffold'],['ginjo_release_bankai_legs','ginjo_release_bankai']],jackie:[['jackie_release_boots','jackie_release_greaves','jackie_release_cap'],['jackie_release_exhaust','jackie_release_greaves']],
+   riruka:[['riruka_release_dollhouse'],['riruka_release_sovereign_legs','riruka_release_sovereign']],giriko:[['giriko_release_clockwork'],['giriko_release_titan_legs','giriko_release_titan']],
+   moe:[['moe_release_knuckle'],['moe_release_fever']],ichigo:[['ichigo_fb_release_cloak'],['ichigo_fb_release_complete_legs','ichigo_fb_release_complete']]}[c];
+  if(two)o.push(...(st==='c'?two[1]:two[0]));
   return o.filter(x=>L['fbr_'+x])}
 const VM_LINES=__VMLINES__;
 function vmLayer(s){const st=s.vmst||'3',ln=s.vmask;if(!ln)return '';const id=(+st>=3)?ln+'_'+st:'bare_'+st;return L['vm_'+id]?id:''}
@@ -905,8 +915,8 @@ function buildTab(t){
   refreshThumbs(t);refreshPressed();if(t==='fullbring'||t==='vaizard')setTimeout(()=>sThumbs(P),0);
 }
 document.addEventListener('click',e=>{const sp=e.target.closest('[data-sp]');if(sp){const a=new Set((S.fbparts||'').split(',').filter(Boolean));a.has(sp.dataset.sp)?a.delete(sp.dataset.sp):a.add(sp.dataset.sp);S.fbparts=[...a].join(',');if(!['1','2','3'].includes(S.fbst))S.fbst='3';sp.setAttribute('aria-pressed',a.has(sp.dataset.sp));renderMirror();refreshTilePressed();return}
-  const fo=e.target.closest('#fbOutfit,#fbClear');if(fo){const ids={sado:['sado_trousers','sado_shirt'],yukio:['yukio_legs','yukio_top','yukio_gloves','yukio_cap'],tsukishima:['tsukishima_legs','tsukishima_top','tsukishima_coat'],inoue:['inoue_skirt','inoue_cardigan']}[S.fbclass]||[];const all=Object.values({a:['sado_trousers','sado_shirt','yukio_legs','yukio_top','yukio_gloves','yukio_cap','tsukishima_legs','tsukishima_top','tsukishima_coat','inoue_skirt','inoue_cardigan']}).flat();
-    if(fo.id==='fbOutfit'){const keep=S.wear.filter(x=>!all.includes(x)&&!['outfit','shirt','pants','coat'].includes(slotOf(x)));S.wear=[...keep,...ids.filter(i=>L['cl_'+i])];toast('Roupa de '+FBC[S.fbclass].n+' vestida')}else S.wear=S.wear.filter(x=>!all.includes(x));renderMirror();refreshPressed();return}
+  const fo=e.target.closest('#fbOutfit,#fbClear');if(fo){const FBO={sado:['sado_trousers','sado_shirt'],yukio:['yukio_legs','yukio_top','yukio_gloves','yukio_cap'],tsukishima:['tsukishima_legs','tsukishima_top','tsukishima_coat'],inoue:['inoue_skirt','inoue_cardigan'],ginjo:['ginjo_pants','ginjo_shirt','ginjo_coat'],jackie:['jackie_pants','jackie_top'],riruka:['riruka_boots','riruka_dress','riruka_hat'],giriko:['giriko_pants','giriko_suit','giriko_eyepatch'],moe:['moe_pants','moe_jacket'],ichigo:['ichigo_plaid_trousers','ichigo_plaid_jacket','ichigo_grey_scarf']};const ids=FBO[S.fbclass]||[];const all=Object.values(FBO).flat();
+    if(fo.id==='fbOutfit'){const keep=S.wear.filter(x=>!all.includes(x)&&!['outfit','shirt','pants','coat','footwear','hat','eyewear','scarf'].includes(slotOf(x)));S.wear=[...keep,...ids.filter(i=>L['cl_'+i])];toast('Roupa de '+FBC[S.fbclass].n+' vestida')}else S.wear=S.wear.filter(x=>!all.includes(x));renderMirror();refreshPressed();return}
   const vg=e.target.closest('[data-vzguide]');if(vg){setMode('paths',{tab:'vaizard'});return}
   const b=e.target.closest('[data-key-tile]');if(!b)return;const k=b.dataset.keyTile;S[k]=b.dataset.tv;
   if(k==='fbclass'){S.fbst=S.fbst==='0'?'0':(S.fbclass==='inoue'&&!['0','1','c'].includes(S.fbst)?'1':S.fbst);if(S.fbclass!=='inoue'&&S.fbst==='1'&&false)S.fbst='1';built.fullbring=false;buildTab('fullbring')}
@@ -918,9 +928,9 @@ document.addEventListener('click',e=>{const sp=e.target.closest('[data-sp]');if(
   renderMirror();refreshTilePressed();refreshPressed();hollowUi()});
 function fbTabHtml(){const c=FBC[S.fbclass]||FBC.sado;
   return `<div class="sec"><p class="note">Fullbringers são humanos com reiatsu de Hollow. Na criação você escolhe a classe, que define o Fullbring liberado, e a partir do nível 10 entra numa Família da Xcution. O resto do visual é montado nas abas Corpo, Rosto, Cabelo e Roupas.</p></div>
-  <div class="sec"><h3>Classe <span>define o Fullbring</span></h3><div class="grid">${Object.entries(FBC).map(([k,v])=>`<button class="tile hf" data-key-tile="fbclass" data-tv="${k}" data-sthumb='${JSON.stringify({fbclass:k,fbst:k==='sado'?'3':k==='inoue'?'1':'3',fbparts:'rarm,rleg,torso,head,larm,lleg'})}'><canvas class="px" width="40" height="68"></canvas><b>${esc(v.n)}</b><small>${esc(v.sk)}</small></button>`).join('')}</div>
+  <div class="sec"><h3>Classe <span>define o Fullbring</span></h3><div class="grid">${Object.entries(FBC).map(([k,v])=>`<button class="tile hf" data-key-tile="fbclass" data-tv="${k}" data-sthumb='${JSON.stringify({fbclass:k,fbst:k==='sado'?'3':['inoue','ginjo','jackie','riruka','giriko','moe','ichigo'].includes(k)?'1':'3',fbparts:'rarm,rleg,torso,head,larm,lleg'})}'><canvas class="px" width="40" height="68"></canvas><b>${esc(v.n)}</b><small>${esc(v.sk)}</small></button>`).join('')}</div>
    <div class="opts" style="margin-top:10px"><button class="opt" id="fbOutfit">Vestir a roupa da classe</button><button class="opt" id="fbClear">Tirar a roupa da classe</button></div>
-   <p class="note" style="margin-top:8px">A roupa de cada classe (camisa e calças do Sado, casaco de jogo do Yukio, sobretudo do Tsukishima, cardigã e saia da Orihime) é dada a quem assume aquele Fullbring. É mítica e não pode ser negociada.</p></div>
+   <p class="note" style="margin-top:8px">A roupa de cada classe é dada a quem assume aquele Fullbring e não pode ser negociada. Desde a 0.1.53 são dez classes: as seis novas (Ginjō, Jackie, Riruka, Giriko, Moe e Ichigo) são ensinadas pelos próprios personagens na Xcution.</p></div>
   <div class="sec"><h3>Como pegar ${esc(c.n)} <span>onde e como</span></h3><p class="note" style="font-size:14px;color:var(--ink)">${FBACQ[S.fbclass][0]}</p><p class="note" style="margin-top:6px">${FBACQ[S.fbclass][1]}</p><p class="note" style="margin-top:6px">Trocar de classe faz esquecer as técnicas da classe atual, mas a maestria e os testes já concluídos ficam, então dá para voltar depois.</p></div>
   <div class="sec"><h3>Estágio do Fullbring <span>${esc(c.sk)}</span></h3><div class="grid">${c.st.map(([v,n])=>`<button class="tile hf" data-key-tile="fbst" data-tv="${v}" data-sthumb='${JSON.stringify({fbst:v})}'><canvas class="px" width="40" height="68"></canvas><b>${esc(n)}</b></button>`).join('')}</div>
    <p class="note" style="margin-top:8px">${esc(c.note)}</p></div>
@@ -1176,7 +1186,7 @@ function lvGkey(race,L){return race==='hollow'?'hollow':race==='fullbringer'?'ea
 function lvMult(){return (1+Math.min(20,lvS.pass)/100)*(1+lvS.relic/100)*(lvS.tonic?1.25:1)}
 /* rota: escolhe o grupo de pontos de monstros normais que dá mais XP por hora */
 const LV_HOME={shinigami:'rukongai',hollow:'hueco_mundo',fullbringer:'earth',vaizard:'earth'};
-const LV_REALM={rukongai:'Soul Society',soul_society:'Soul Society',hueco_mundo:'Hueco Mundo',earth:'Terra',dangai:'Dangai'};
+const LV_REALM={rukongai:'Soul Society',soul_society:'Soul Society',hueco_mundo:'Hueco Mundo',earth:'Terra',dangai:'Dangai',hell:'Inferno'};
 const realmOf=mp=>{const r=mp.split('/')[0];return r==='soul_society'?'rukongai':r};
 const lvD=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function lvTour(P,start){const n=P.length;if(n<2)return {ord:P.map((p,i)=>i),len:0};const left=[...Array(n).keys()].filter(i=>i!==start),ord=[start];

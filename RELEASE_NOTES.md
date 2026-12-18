@@ -1,3 +1,6 @@
-## Novidades
-- Base do app atualizada para **Electron 45** (Chromium e Node mais recentes, com as correções de segurança atuais). A versão anterior usava o Electron 33, que já não recebe correções.
-- Rodapé do menu mostra a versão instalada e se ela está **Atualizada** ou se há **versão nova disponível**.
+## Atualização do jogo 0.1.53
+- **Seis classes novas de Fullbring** (Ginjō, Jackie, Riruka, Giriko, Moe e Ichigo): estágios e roupas no Ateliê, builds com rotação, prioridade e atributos, e como adotar cada uma.
+- **Inferno (Jigoku)**: os cinco níveis e os monstros 92–100 no Guia de upar.
+- **Relíquias**: 19 novas, com os conjuntos Libertados do Abismo e Guardião das Areias Brancas (Runuganga).
+- **Rebalanceamento** (Hadō, Ceros, Ácido, Kaidō, Resurrecciones): todas as builds recalculadas.
+- Roupas novas no Catálogo e página de Novidades da 0.1.53.
