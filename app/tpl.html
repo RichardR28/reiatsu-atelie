@@ -82,9 +82,10 @@ body.relics #bRand,body.relics #bExport,body.relics #bMint{display:none}
 .rqi .pieces{display:flex;flex-wrap:wrap;gap:4px}.rqi .pieces button{font-size:12px;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:2px 7px}
 .rqi .pieces button.me{border-color:var(--acc);font-weight:700}
 @media (max-width:820px){.rq-body{grid-template-columns:1fr}.rq-side{border-right:0;border-bottom:1px solid var(--line);max-height:none}.rq-kit .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-body.paths .wrap,body.news .wrap{display:none}
+body.paths .wrap,body.news .wrap,body.acts .wrap{display:none}
+body.acts #bRand,body.acts #bExport,body.acts #bMint{display:none}
 body.paths #bRand,body.paths #bExport,body.paths #bMint,body.news #bRand,body.news #bExport,body.news #bMint{display:none}
-#pathsView,#newsView{height:calc(100% - 56px);overflow:auto}
+#pathsView,#newsView,#actsView{height:calc(100% - 56px);overflow:auto}
 .pv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px 22px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:2}
 .pv-head h2,.nv h2{margin:0;font:800 26px "Shippori Mincho",serif}.pv-head p{margin:4px 0 0;color:var(--mute);max-width:76ch}
 .pv-tabs{display:flex;gap:6px;flex-wrap:wrap}.pv-tabs button,.pv-chips button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:600}
@@ -127,7 +128,7 @@ body.builds #bRand,body.builds #bExport,body.builds #bMint{display:none}
 .top .b[hidden]{display:none}
 </style>
 <div class="tbar" id="tbar"><button class="logo" id="bLogo" title="Voltar ao início" aria-label="Voltar ao início (Personagem)"><img src="icon.png" alt="">Reiatsu Ateliê</button><button class="ic" id="bBack" title="Voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="ic" id="bFwd" title="Avançar" aria-label="Avançar"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><span class="grow"></span></div>
-<aside class="side" id="side"><div class="shead"><span><svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16"/><path d="m14 4 6 16"/></svg>Menu</span><button id="bSide" title="Recolher menu (Ctrl+B)" aria-label="Recolher menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15 10-2 2 2 2"/></svg></button></div><div class="brand"><img src="icon.png" alt=""><div>Reiatsu Ateliê<small>personagem, roupas e builds</small></div></div><nav class="mode" id="mode" aria-label="Seções do app"><div class="grp">Ateliê</div><button data-nav="atelie" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg><span>Personagem</span></button><div class="grp">Builds</div><button data-nav="hollow" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l-2 3h-3l-2 3-2-3H7l-2-3z"/><circle cx="9" cy="11" r="1.4"/><circle cx="15" cy="11" r="1.4"/></svg><span>Hollows</span></button><button data-nav="shinigami" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20 16 8"/><path d="m14 6 4-3 3 3-3 4"/><path d="m3 17 4 4"/></svg><span>Shinigamis</span></button><button data-nav="fullbringer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 12V6a2 2 0 0 1 4 0v5"/><path d="M12 11V5a2 2 0 0 1 4 0v7"/><path d="M16 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg><span>Fullbringers</span></button><button data-nav="base" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Atributos</span></button><button data-nav="trees" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg><span>Árvores</span></button><div class="grp">Biblioteca</div><button data-nav="relics" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg><span>Relíquias</span></button><button data-nav="paths" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Caminhos</span></button><button data-nav="level" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Guia de upar</span></button><button data-nav="news" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><span>Novidades</span></button></nav><div class="foot"><span class="ver"><b>v__APPVER__</b><small id="updSt"></small></span><button id="bUpd" hidden title="Procurar atualização" data-tip="Procurar atualização"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="tl"> Atualizar</span><i class="udot"></i></button><button id="bTheme2" title="Tema claro ou escuro" data-tip="Tema claro ou escuro">☾<span class="tl"> Tema</span></button></div></aside>
+<aside class="side" id="side"><div class="shead"><span><svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16"/><path d="m14 4 6 16"/></svg>Menu</span><button id="bSide" title="Recolher menu (Ctrl+B)" aria-label="Recolher menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15 10-2 2 2 2"/></svg></button></div><div class="brand"><img src="icon.png" alt=""><div>Reiatsu Ateliê<small>personagem, roupas e builds</small></div></div><nav class="mode" id="mode" aria-label="Seções do app"><div class="grp">Ateliê</div><button data-nav="atelie" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg><span>Personagem</span></button><div class="grp">Builds</div><button data-nav="hollow" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l-2 3h-3l-2 3-2-3H7l-2-3z"/><circle cx="9" cy="11" r="1.4"/><circle cx="15" cy="11" r="1.4"/></svg><span>Hollows</span></button><button data-nav="shinigami" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20 16 8"/><path d="m14 6 4-3 3 3-3 4"/><path d="m3 17 4 4"/></svg><span>Shinigamis</span></button><button data-nav="fullbringer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 12V6a2 2 0 0 1 4 0v5"/><path d="M12 11V5a2 2 0 0 1 4 0v7"/><path d="M16 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l1 2"/></svg><span>Fullbringers</span></button><button data-nav="base" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Atributos</span></button><button data-nav="trees" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg><span>Árvores</span></button><div class="grp">Biblioteca</div><button data-nav="relics" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg><span>Relíquias</span></button><button data-nav="paths" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Caminhos</span></button><button data-nav="level" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Guia de upar</span></button><button data-nav="acts" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" opacity=".0"/><circle cx="12" cy="12" r="9"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M3 12h18"/></svg><span>Atividades</span></button><button data-nav="news" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><span>Novidades</span></button></nav><div class="foot"><span class="ver"><b>v__APPVER__</b><small id="updSt"></small></span><button id="bUpd" hidden title="Procurar atualização" data-tip="Procurar atualização"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="tl"> Atualizar</span><i class="udot"></i></button><button id="bTheme2" title="Tema claro ou escuro" data-tip="Tema claro ou escuro">☾<span class="tl"> Tema</span></button></div></aside>
 <header class="top" id="top">
   <h1><img src="icon.png" alt="" width="30" height="30" style="vertical-align:-7px;margin-right:10px;border-radius:7px">Reiatsu Ateliê<small id="topSub">personagem, roupas e builds</small></h1>
   <div class="ttl" id="pgTitle">Personagem<small id="pgSub">Monte o seu boneco com as peças do jogo</small></div>
@@ -157,6 +158,7 @@ body.builds #bRand,body.builds #bExport,body.builds #bMint{display:none}
 <div class="pv-head"><div><h2 id="pvTitle">Caminhos</h2><p id="pvLead"></p></div><div class="pv-tabs" id="pvTabs" role="tablist"></div></div>
 <div class="pv-body" id="pvBody"></div>
 </div>
+<div id="actsView" hidden><div class="pv-head"><div><h2>Atividades</h2><p id="acLead"></p></div><div class="pv-tabs" id="acTabs" role="tablist"></div></div><div class="pv-body ac" id="acBody"></div></div>
 <div id="newsView" hidden><div class="pv-body nv" id="nvBody"></div></div>
 <div id="levelView" hidden><div class="lv" id="lvBody"></div></div>
 <div id="buildsView" hidden><iframe id="bf" title="Reiatsu Builds" loading="lazy"></iframe></div>
@@ -606,6 +608,40 @@ body>#levelView{grid-column:2;grid-row:3;min-height:0;border-radius:0 0 12px 12p
 #updDlg .ua button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;min-height:36px;padding:0 16px;font-weight:700}
 #updDlg .ua button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
+<style>
+/* Atividades */
+#actsView .pv-head{background:var(--bg)!important;z-index:5}
+.ac{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.ac .pv-card{min-width:0}
+.ac h3{margin:0 0 6px;font-size:18px}.ac h4{margin:12px 0 6px;font-size:14.5px}
+.ac-intro p{margin:0;line-height:1.55}
+.ac-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.ac-pills>div{background:var(--soft);border-radius:10px;padding:10px 12px}.ac-pills b{display:block;margin-bottom:3px}.ac-pills span{color:var(--mute);font-size:13.5px;line-height:1.45}
+.ac-boss header{display:flex;gap:14px;align-items:center}.ac-boss header small{color:var(--acc);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.ac-boss header h3{margin:2px 0;font:800 22px "Shippori Mincho",serif}.ac-boss header p{margin:0;color:var(--mute)}
+.ac-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.ac-kpi>div{background:var(--soft);border-radius:10px;padding:8px 12px}.ac-kpi b{display:block;font-size:19px}.ac-kpi small{color:var(--mute)}
+.ac-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.ac-ul{margin:0 0 8px;padding-left:18px;line-height:1.5}.ac-ul li{margin:4px 0}
+.ac-dmg{display:flex;flex-wrap:wrap;gap:6px}.ac-dmg span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px}
+.ac-drops{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.ac-drops button{display:flex;gap:10px;align-items:center;border:0;background:var(--soft);border-radius:10px;padding:6px 10px;text-align:left;color:var(--ink)}
+.ac-drops button:hover{background:var(--hover)}.ac-drops small{display:block;color:var(--mute);font-size:12px}
+.ac .go{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
+.ac-grades{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0}
+.ac-grades>div{background:var(--soft);border-radius:10px;padding:8px;text-align:center}.ac-grades b{display:block;font-size:20px}.ac-grades small{color:var(--mute);font-size:12px}
+.ac-t td,.ac-t th{padding:6px 8px;text-align:left;white-space:nowrap}
+.ac-t{display:block;overflow-x:auto}
+.ac-lbl{display:block;font-size:13px;color:var(--mute);margin-top:8px;text-transform:uppercase;letter-spacing:.03em}
+.ac-divs button[aria-pressed=true]{background:var(--dc);border-color:var(--dc);color:#111}
+.ac-sports{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ac-sports p{line-height:1.5}
+.ac-lv{display:inline-flex;gap:8px;align-items:center;margin:4px 0 8px;font-weight:600}.ac-lv input{width:72px;background:var(--soft);border:0;border-radius:999px;min-height:32px;padding:0 10px;color:var(--ink)}
+.ac-motos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ac-moto{border-top-color:var(--mc)!important;text-align:center}.ac-moto canvas{width:160px;height:200px;image-rendering:pixelated;display:block;margin:0 auto 8px;background:radial-gradient(80% 60% at 50% 90%,#3a2c25 0,transparent 70%)}
+.ac-moto p{color:var(--mute);font-size:13.5px;min-height:3.6em}
+@media (max-width:900px){.ac-cols{grid-template-columns:1fr}.ac-kpi{grid-template-columns:repeat(2,1fr)}.ac-grades{grid-template-columns:repeat(4,1fr)}}
+</style>
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="dlg" id="dlg"><form id="mintForm">
   <h2>Montar boneco</h2>
@@ -620,6 +656,7 @@ body>#levelView{grid-column:2;grid-row:3;min-height:0;border-radius:0 0 12px 12p
 <script>
 {
 const B=__BUNDLE__;
+const ACT=__ACT__;
 const L=B.L, DIRN=['Frente','Costas','Direita','Esquerda'];
 const CX=28,CY=18,CW=40,CH=68; // crop of the 96x96 frame shown in the mirror
 const $=id=>document.getElementById(id);
@@ -629,7 +666,7 @@ const toast=(t)=>{const e=$('toast');e.textContent=t;e.classList.add('on');clear
 
 /* ---------- state ---------- */
 const DEF={body:'m',skin:'original',muscle:'',ear:'default',tat:'',tatc:'#2a1e2e',skinc:'#e8b48c',eye:'default',iris:'#3a5a7c',sclera:'#fefefe',outline:'#241818',hair:'ichigo_hair',hairc:'#e8812a',
- wear:['shini_hakama','tabi_sandals','shini_kosode','shini_obi_grey'],race:'shinigami',hline:'fishbone',hstage:'1',htype:'lobos',hress:'',fbclass:'sado',fbst:'1',fbparts:'rarm,rleg,torso,head',vmask:'',vmst:'3',ta:'',tb:'',tc:'',hpart:'',hpc:'',hhat:'',eyesFront:'1',earsBack:'0',amask:'1',shirtc:'#e9e4da',pantsc:'#3a3f4a',tankc:'#e9e4da'};
+ wear:['shini_hakama','tabi_sandals','shini_kosode','shini_obi_grey'],race:'shinigami',hline:'fishbone',hstage:'1',htype:'lobos',hress:'',fbclass:'sado',fbst:'1',fbparts:'rarm,rleg,torso,head',vmask:'',vmst:'3',ta:'',tb:'',tc:'',hpart:'',hpc:'',hhat:'',eyesFront:'1',earsBack:'0',amask:'1',moto:'',shirtc:'#e9e4da',pantsc:'#3a3f4a',tankc:'#e9e4da'};
 const norm=c=>{const o=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(c||{})));if(!Array.isArray(o.wear))o.wear=Object.values(o.wear||{}).filter(Boolean);o.wear=o.wear.filter(id=>L['cl_'+id]);return o};
 let S=norm(DEF); let dir=0;
 try{const saved=JSON.parse(localStorage.getItem('reiatsu_atelie_cur')||'null');if(saved&&saved.body)S=norm(saved)}catch(e){}
@@ -775,7 +812,24 @@ function loadHollow(){if(hollowLoading)return hollowLoading;hollowLoading=Promis
   HR=g(r);if(S.race==='hollow'){renderMirror();for(const k of ['forma','cores','chapeu'])built[k]=false;buildTab(tab)}if(built.colecao)renderColl();if(built.catalogo&&catRace==='hollow')renderCatalog()}).catch(()=>toast('Não consegui carregar os Hollows'));return hollowLoading}
 function renderImg(s,d){
   if(s.race==='hollow'){if(!HA){loadHollow();return null}const im=hollowImg(s,d);return im}
-  const px=compose(s,d),img=new Uint8ClampedArray(CW*CH*4);for(let y=0;y<CH;y++)img.set(px.subarray(((y+CY)*96+CX)*4,((y+CY)*96+CX+CW)*4),y*CW*4);return {data:img,w:CW,h:CH}}
+  const px=compose(s,d);if((s.race==='fullbringer'||s._mprev)&&s.moto){if(MOTO_D)return motoImg(px,s,d);loadMoto().then(()=>{try{renderMirror()}catch(_){}})}
+  const img=new Uint8ClampedArray(CW*CH*4);for(let y=0;y<CH;y++)img.set(px.subarray(((y+CY)*96+CX)*4,((y+CY)*96+CX+CW)*4),y*CW*4);return {data:img,w:CW,h:CH}}
+
+let MOTO_D=null,MOTO_P=null;
+function loadMoto(){if(MOTO_P)return MOTO_P;MOTO_P=loadImg('moto_atlas.webp').then(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);MOTO_D={w:im.width,d:x.getImageData(0,0,im.width,im.height).data}});return MOTO_P}
+const MOTO_ROW={sport:0,chopper:1,scooter:2,scrambler:3,cyber:4};
+function motoImg(px,s,d){const W=112,H=144,ox=8,oy=10,out=new Uint8ClampedArray(W*H*4),dn=['south','north','east','west'][d];
+  const ro=((ACT.moto.ro[s.moto]||{})[dn])||[0,-10],row=MOTO_ROW[s.moto]??0,cols={south:[0,1],north:[2,3],east:[4,-1],west:[6,-1]}[dn];
+  const put=(src,sw,sx,sy,w,h,dx,dy)=>{for(let y=0;y<h;y++){const ty=dy+y;if(ty<0||ty>=H)continue;for(let x=0;x<w;x++){const tx=dx+x;if(tx<0||tx>=W)continue;const si=((sy+y)*sw+sx+x)*4,a=src[si+3];if(!a)continue;const di=(ty*W+tx)*4;
+    if(a===255||!out[di+3]){out[di]=src[si];out[di+1]=src[si+1];out[di+2]=src[si+2];out[di+3]=Math.max(a,out[di+3])}else{const f=a/255;out[di]=src[si]*f+out[di]*(1-f);out[di+1]=src[si+1]*f+out[di+1]*(1-f);out[di+2]=src[si+2]*f+out[di+2]*(1-f);out[di+3]=Math.max(a,out[di+3])}}}};
+  const bx=16+ox,by=56+oy+MOTO_FEET;
+  put(MOTO_D.d,MOTO_D.w,cols[0]*64,row*64,64,64,bx,by);
+  put(px,96,0,0,96,96,ox+ro[0],oy+ro[1]);
+  if(cols[1]>=0)put(MOTO_D.d,MOTO_D.w,cols[1]*64,row*64,64,64,bx,by);
+  let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(out[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(W-1,x1+2);y1=Math.min(H-1,y1+2);const w=x1-x0+1,h=y1-y0+1,img=new Uint8ClampedArray(w*h*4);
+  for(let y=0;y<h;y++)img.set(out.subarray(((y+y0)*W+x0)*4,((y+y0)*W+x0+w)*4),y*w*4);return {data:img,w,h}}
+const MOTO_FEET=-32;
 const tmpC=document.createElement('canvas');
 function paintAny(cv,s,d,fit=true){const im=renderImg(s,d);const c=cv.getContext('2d');
   if(!im){c.clearRect(0,0,cv.width,cv.height);return null}
@@ -919,7 +973,7 @@ document.addEventListener('click',e=>{const sp=e.target.closest('[data-sp]');if(
     if(fo.id==='fbOutfit'){const keep=S.wear.filter(x=>!all.includes(x)&&!['outfit','shirt','pants','coat','footwear','hat','eyewear','scarf'].includes(slotOf(x)));S.wear=[...keep,...ids.filter(i=>L['cl_'+i])];toast('Roupa de '+FBC[S.fbclass].n+' vestida')}else S.wear=S.wear.filter(x=>!all.includes(x));renderMirror();refreshPressed();return}
   const vg=e.target.closest('[data-vzguide]');if(vg){setMode('paths',{tab:'vaizard'});return}
   const b=e.target.closest('[data-key-tile]');if(!b)return;const k=b.dataset.keyTile;S[k]=b.dataset.tv;
-  if(k==='fbclass'){S.fbst=S.fbst==='0'?'0':(S.fbclass==='inoue'&&!['0','1','c'].includes(S.fbst)?'1':S.fbst);if(S.fbclass!=='inoue'&&S.fbst==='1'&&false)S.fbst='1';built.fullbring=false;buildTab('fullbring')}
+  if(k==='fbclass'){S.fbst=S.fbst==='0'?'0':(S.fbclass!=='sado'&&!['0','1','c'].includes(S.fbst)?'1':S.fbst);if(S.fbclass!=='inoue'&&S.fbst==='1'&&false)S.fbst='1';built.fullbring=false;buildTab('fullbring')}
   if(k==='vmask'&&S.vmask&&S.vmask!=='bare'&&+S.vmst<3)S.vmst='3';
   if(k==='vmask'||k==='vmst'){const P=$('p-vaizard');if(P)setTimeout(()=>sThumbs(P),0)}
   if(k==='fbst'||k==='fbclass'){const P=$('p-fullbring');if(P)setTimeout(()=>sThumbs(P),0)}
@@ -935,6 +989,7 @@ function fbTabHtml(){const c=FBC[S.fbclass]||FBC.sado;
   <div class="sec"><h3>Estágio do Fullbring <span>${esc(c.sk)}</span></h3><div class="grid">${c.st.map(([v,n])=>`<button class="tile hf" data-key-tile="fbst" data-tv="${v}" data-sthumb='${JSON.stringify({fbst:v})}'><canvas class="px" width="40" height="68"></canvas><b>${esc(n)}</b></button>`).join('')}</div>
    <p class="note" style="margin-top:8px">${esc(c.note)}</p></div>
   ${S.fbclass==='sado'?`<div class="sec"><h3>Partes ligadas <span>Estágios 1 a 3</span></h3><div class="opts" id="sadoParts">${SADO_PARTS.map(([k,n])=>`<button class="opt" data-sp="${k}" aria-pressed="${(S.fbparts||'').split(',').includes(k)}">${esc(n)}</button>`).join('')}</div></div>`:''}
+  <div class="sec"><h3>Moto de Bolso <span>técnica de Bringer Light</span></h3><div class="grid">${[['','Sem moto']].concat(ACT.moto.v.map(v=>[v.id,v.n])).map(([v,n])=>`<button class="tile hf" data-key-tile="moto" data-tv="${v}" data-sthumb='${JSON.stringify({moto:v})}'><canvas class="px" width="40" height="68"></canvas><b>${esc(n)}</b></button>`).join('')}</div><p class="note" style="margin-top:8px">+100% de velocidade ao ar livre; sofrer dano ou atacar desmonta. Troque o modelo no jogo pelo menu de Habilidades ou com /bike.</p></div>
   <div class="sec"><button class="bl" data-build="fb">Ver build, rotação e árvore desta classe →</button></div>`}
 function vzTabHtml(){
   return `<div class="sec"><p class="note">O caminho Vaizard (patch 0.1.51) dá ao Shinigami uma Máscara Hollow que você coloca e tira em combate. Ela cresce em estágios pela história “${esc(VM_LINES.ch)}”; ao virar Máscara completa você escolhe, para sempre, a máscara de um dos oito Vaizard, que vira a sua Linhagem. Um Vaizard não pode pertencer a um Esquadrão nem ao Corpo de Kidō.</p></div>
@@ -942,7 +997,7 @@ function vzTabHtml(){
   <div class="sec"><h3>Estágio da máscara</h3><div class="grid">${VM_LINES.st.map(([v,n])=>`<button class="tile hf" data-key-tile="vmst" data-tv="${v}" data-sthumb='${JSON.stringify({vmst:v,vmask:S.vmask||'bare'})}'><canvas class="px" width="40" height="68"></canvas><b>${esc(n)}</b></button>`).join('')}</div>
    <p class="note" style="margin-top:8px">Até a Meia máscara todas são o osso liso do seu Hollow interior; a forma da Linhagem aparece a partir da Máscara completa. Os olhos da máscara são desenhados por cima.</p></div>
   <div class="sec"><button class="bl" data-vzguide="1">Abrir o guia Vaizard (linhagens, Árvore da Máscara, artes) →</button></div>`}
-function sThumbs(P){P.querySelectorAll('[data-sthumb]').forEach(b=>{let p={};try{p=JSON.parse(b.dataset.sthumb)}catch(e){}paintH(b.querySelector('canvas'),{...S,...p},0)})}
+function sThumbs(P){P.querySelectorAll('[data-sthumb]').forEach(b=>{let p={};try{p=JSON.parse(b.dataset.sthumb);if(!('moto' in p))p.moto=''}catch(e){}paintH(b.querySelector('canvas'),{...S,...p},0)})}
 function ressUi(){const box=$('ressSec');if(!box)return;const t=S.htype,vs=RESS_V[t]||[['','Resurrección']];
   if(!hasRess(t)){box.innerHTML=`<h3>Resurrección</h3><p class="note">A tribo escolhida não tem um sprite próprio de Resurrección nos arquivos do jogo: ao liberar, ela continua com o corpo de Arrancar e o efeito vem das técnicas.</p>`;return}
   box.innerHTML=`<h3>Resurrección <span>forma liberada do Arrancar${RESS_V[t]&&RESS_V[t].some(v=>v[0].startsWith('segunda'))?' e Segunda Etapa':''}</span></h3><div class="grid">${vs.filter(([v])=>!v||RESS['ph_ress_'+t+'_'+v]).map(([v,n])=>`<button class="tile hf" data-key-tile="hress" data-tv="${v}" data-hthumb="hress|${v}|9"><canvas class="px" width="72" height="84"></canvas><b>${esc(n)}</b></button>`).join('')}</div><p class="note" style="margin-top:8px">Sprites da forma liberada exatamente como estão no jogo (as cores de pele do Arrancar não são aplicadas aqui).</p>`;
@@ -1322,11 +1377,73 @@ function buildLevel(){if(!$('lvBody').dataset.ok){$('lvBody').dataset.ok='1';
   $('lvBody').addEventListener('keyup',e=>{if(e.target.id==='lvRange'&&/Arrow|Page|Home|End/.test(e.key))setLvL(+e.target.value)});
  }renderLevel()}
 
+
+/* ===== Atividades (0.1.53): Raides do Inferno, Porões, Esportes, Motos ===== */
+
+let actTab='hell',actDiv=1,actLv=60,actMotoDir=0;
+const nfA=n=>Math.round(n).toLocaleString('pt-BR');
+const RARN=['Comum','Raro','Lendário','Mítico'];
+function actHell(){const H=ACT.hell;
+  return `<div class="pv-card ac-intro"><p>${esc(H.intro)}</p><div class="ac-pills">${H.common.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div>
+   ${H.set?`<p class="note" style="margin-top:10px">Conjunto <b>${esc(H.set.n)}</b> (${H.set.pieces.length} peças): ${H.set.bon.map(b=>`${b.p} peças: ${esc(b.d||b.t||'')}`).join(' · ')}</p>`:''}</div>`+
+  H.bosses.map(b=>`<article class="pv-card ac-boss">
+   <header>${lvSprite(b.spr,1.5)}<div><small>${esc(b.raid)}</small><h3>${esc(b.n)}</h3><p>${esc(b.intro)}</p></div></header>
+   <div class="ac-kpi"><div><b>${b.lvl}</b><small>nível</small></div><div><b>${nfA(b.hp)}</b><small>de vida</small></div><div><b>${Math.round(b.resp/60)} min</b><small>para renascer</small></div><div><b>Nível ${b.lv}</b><small>do Inferno</small></div></div>
+   <div class="ac-cols"><div><h4>Mecânicas</h4><ul class="ac-ul">${b.mech.map(m=>`<li><b>${esc(m[0])}.</b> ${esc(m[1])}</li>`).join('')}</ul><p class="note">${esc(b.ph)}</p>
+     <h4>Dano base dos golpes</h4><div class="ac-dmg">${Object.entries(b.dmg).map(([k,v])=>`<span>${esc(k)} <b>${v}</b></span>`).join('')}</div></div>
+    <div><h4>Relíquias que caem</h4><div class="ac-drops">${b.dr.map(d=>{const r=rqById[d.id];return `<button data-relic="${d.id}">${r?`<span class="rq-ic" style="${rqIc(r[6])};width:40px;height:40px;display:inline-block;flex:none"></span>`:''}<span><b>${esc(d.n)}</b><small>${RARN[d.rar]||''}${d.set?' · conjunto':''} · ${d.ch>=0.01?(d.ch*100).toFixed(1).replace('.',',')+'%':'1 em '+nfA(1/d.ch)}</small></span></button>`}).join('')}</div>
+     <button class="go" data-golv="${b.lvl}">Ver o mapa no Guia de upar</button></div></div></article>`).join('')}
+function actBase(){const B0=ACT.base,dv=B0.divs.find(d=>d.i===actDiv)||B0.divs[0];
+  return `<div class="pv-card ac-intro"><p>Depois de entrar numa Divisão, o porão dela vira um salão de treino. Tudo é feito na sua própria Divisão (a Borboleta do Inferno leva direto ao porão). Lá embaixo:</p>
+   <div class="ac-pills"><div><b>Mestre de Treino</b><span>Teste de DPS de 30 s nos 3 alvos, com nota de estilo. Também libera as 3 Técnicas Supremas (Ápice) da sua Divisão grátis por 60 s (recarga de 3 min).</span></div>
+   <div><b>Porta Profunda</b><span>10 níveis com 3 ondas e um Guardião. Os níveis 4, 6, 8 e 10 dão +1 ponto permanente da Árvore do Esquadrão na primeira vez.</span></div>
+   <div><b>Atividades</b><span>Dois treinos oficiais por Divisão com metas de Bronze, Prata e Ouro (+1 ponto da Árvore por medalha, até 6).</span></div>
+   <div><b>Baús e fonte</b><span>${esc(B0.dailyNote)} A fonte mineral cura 10% de vida e reiatsu por segundo.</span></div></div></div>
+  <div class="pv-card"><h3>Teste de DPS (30 s)</h3><div class="ac-grades">${B0.grades.map(g=>`<div><b>${g[0]}</b><small>${g[1]?nfA(g[1])+'+ DPS':'menos de 40'}</small></div>`).join('')}</div><p class="note">Nota B ou melhor conta para as tarefas do porão; o recorde fica no Mural de Recordes.</p></div>
+  <div class="pv-card"><h3>Porta Profunda</h3><table class="pv-table ac-t"><thead><tr><th>Nível</th><th>Nível mínimo</th><th>Inimigos</th><th>Comendas</th><th>Ienes</th><th>XP</th><th>Ponto da árvore</th></tr></thead><tbody>${B0.deep.map(d=>`<tr><td><b>${d.d}</b></td><td>${d.minlv}</td><td>${d.elv}–${d.elv+8}</td><td>${d.comm}</td><td>${nfA(d.yen)}</td><td>${String(d.xpk).replace('.',',')}× abate</td><td>${d.pt?'+1':'—'}</td></tr>`).join('')}</tbody></table>
+   <p class="note">Ondas: 3 Hollows, depois 2 elites (+2 níveis) e 2 normais, e por fim o Guardião. O XP equivale a esse número de abates de um monstro do seu nível (limitado ao nível ${'14 + 9 × nível da Porta'}). Pagamento cheio na primeira vez e nas 3 primeiras do dia; depois, até 8 por dia pagam 1 comenda e 100 ienes. Espera de 1 min entre entradas.</p></div>
+  <div class="pv-card"><h3>Sua Divisão</h3><div class="pv-chips ac-divs">${B0.divs.map(d=>`<button data-acdiv="${d.i}" aria-pressed="${d.i===dv.i}" style="--dc:${d.col}">${d.i===14?'Kidō':d.i+'ª'}</button>`).join('')}</div>
+   <h4 style="color:${dv.col}">${esc(dv.n)}</h4>
+   <div class="ac-cols"><div><b class="ac-lbl">Atividades (Bronze · Prata · Ouro)</b><ul class="ac-ul">${dv.acts.map(a=>`<li><b>${esc(a[0])}</b>: ${a[1]} · ${a[2]} · ${a[3]} ${esc(a[4])}</li>`).join('')}</ul>
+     <b class="ac-lbl">Modificador da Porta Profunda</b><p style="margin:4px 0 10px">${esc(dv.mut)}</p>
+     <b class="ac-lbl">Técnicas Supremas para testar (Ápice)</b><ul class="ac-ul">${dv.caps.map(c=>`<li><b>${esc(c[1])}</b>: ${esc(c[2])}</li>`).join('')}</ul></div>
+    <div><b class="ac-lbl">Tarefas diárias (3 por dia)</b><ul class="ac-ul">${dv.daily.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul>
+     ${B0.boons.filter(b=>b[0]===dv.i).map(b=>`<b class="ac-lbl">${esc(b[1])}</b><p style="margin:4px 0">${esc(b[2])}</p>`).join('')}</div></div></div>`}
+function actSports(){const SP=ACT.sports,L1=actLv,kx=25*Math.pow(L1,1.5);
+  return `<div class="pv-card ac-intro"><p>${esc(SP.where)} ${SP.notes.map(esc).join(' ')}</p></div>
+  <div class="ac-sports">${SP.list.map(s=>`<div class="pv-card"><h3>${esc(s.n)}</h3><div class="pv-tags">${s.modes.map(m=>`<span>${esc(m)}</span>`).join('')}</div><p>${esc(s.tag)}</p><b class="ac-lbl">Controles</b><ul class="ac-ul">${s.ctl.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="note">Fullbringer ganha XP de escola: ${esc(s.sch)}.</p></div>`).join('')}</div>
+  <div class="pv-card"><h3>Recompensas</h3><label class="ac-lv">Seu nível <input type="number" id="acLv" min="1" max="100" value="${L1}"></label>
+   <table class="pv-table ac-t"><thead><tr><th>Adversário</th><th>XP ao perder</th><th>XP ao vencer</th><th>1ª vitória do dia</th><th>Vitórias depois</th></tr></thead><tbody>${SP.diff.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${nfA(kx*d[1])}</td><td>${nfA(kx*d[1]*SP.win)}</td><td>${nfA(d[2])} ienes${d[0]==='Craque'?` (+${nfA(SP.ace)} na 1ª vitória em cada esporte)`:''}</td><td>${d[3]} ienes</td></tr>`).join('')}
+   <tr><td><b>Duelo</b></td><td>${nfA(kx*SP.duel.xp)}</td><td>${nfA(kx*SP.duel.xp*SP.win)}</td><td>${SP.duel.first} ienes</td><td>${SP.duel.win} ienes (até ${SP.duel.daily} por dia)</td></tr></tbody></table>
+   <p class="note">XP = abate de um monstro normal do seu nível × 3 (Novato), 5 (Titular) ou 8 (Craque), ×1,5 se vencer. Depois de ${SP.daily_full} partidas no dia o XP cai para 25%. Partidas com menos de 25 s não pagam.</p></div>`}
+function actMoto(){const M=ACT.moto;
+  return `<div class="pv-card ac-intro"><p>${esc(M.intro)}</p><div class="opts" style="margin-top:8px">${DIRN.map((n,i)=>`<button class="opt" data-acdir="${i}" aria-pressed="${i===actMotoDir}">${n}</button>`).join('')}</div><p class="note" style="margin-top:6px">Os bonecos usam o personagem que está no Ateliê.</p></div>
+  <div class="ac-motos">${M.v.map(v=>`<div class="pv-card ac-moto" style="--mc:${v.acc}"><canvas data-moto="${v.id}" width="160" height="200"></canvas><h3>${esc(v.n)}</h3><p>${esc(v.d)}</p><button class="go" data-motogo="${v.id}">Montar no Ateliê</button></div>`).join('')}</div>`}
+function buildActs(){const T=[['hell','Raides do Inferno'],['base','Porões das Divisões'],['sports','Esportes da Terra'],['moto','Motos de Bolso']];
+  $('acTabs').innerHTML=T.map(([k,n])=>`<button role="tab" data-actab="${k}" aria-selected="${k===actTab}">${n}</button>`).join('');
+  const lead={hell:'Os cinco chefes de raid do Inferno: mecânicas, vida, dano e relíquias.',base:'O que dá para fazer no porão de cada Divisão do Gotei 13.',sports:'Tênis, futebol e basquete nas quadras de Gakuenchō.',moto:'Os cinco modelos da Moto de Bolso do Fullbringer.'}[actTab];
+  $('acLead').textContent=lead;
+  $('acBody').innerHTML=actTab==='hell'?actHell():actTab==='base'?actBase():actTab==='sports'?actSports():actMoto();
+  if(actTab==='moto')actPaintMotos();}
+function actPaintMotos(){if(!MOTO_D){loadMoto().then(actPaintMotos);return}
+  const s=Object.assign({},S,{race:S.race==='hollow'?'shinigami':S.race,_mprev:1});
+  document.querySelectorAll('#acBody canvas[data-moto]').forEach(cv=>{const im=renderImg(Object.assign({},s,{moto:cv.dataset.moto}),actMotoDir);if(!im)return;
+    const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);const t=document.createElement('canvas');t.width=im.w;t.height=im.h;t.getContext('2d').putImageData(new ImageData(im.data,im.w,im.h),0,0);
+    const sc=Math.floor(Math.min(cv.width/im.w,cv.height/im.h));c.imageSmoothingEnabled=false;c.drawImage(t,(cv.width-im.w*sc)/2,cv.height-im.h*sc,im.w*sc,im.h*sc)})}
+document.addEventListener('click',e=>{if(!e.target.closest('#actsView'))return;
+  const t=e.target.closest('[data-actab]');if(t){actTab=t.dataset.actab;buildActs();$('actsView').scrollTop=0;return}
+  const d=e.target.closest('[data-acdiv]');if(d){actDiv=+d.dataset.acdiv;buildActs();return}
+  const r=e.target.closest('[data-relic]');if(r){openRelic(r.dataset.relic);return}
+  const g=e.target.closest('[data-golv]');if(g){setMode('level');try{setLvL(+g.dataset.golv)}catch(_){}return}
+  const dr=e.target.closest('[data-acdir]');if(dr){actMotoDir=+dr.dataset.acdir;document.querySelectorAll('[data-acdir]').forEach(b=>b.setAttribute('aria-pressed',b===dr));actPaintMotos();return}
+  const mg=e.target.closest('[data-motogo]');if(mg){S.race='fullbringer';S.moto=mg.dataset.motogo;tab='fullbring';setMode('atelie');renderTabs();renderMirror();refreshPressed();refreshTilePressed&&refreshTilePressed();toast('Moto no ateliê')}});
+document.addEventListener('input',e=>{if(e.target.id==='acLv'){actLv=Math.max(1,Math.min(100,+e.target.value||1));const p=e.target.selectionStart;buildActs();const n=$('acLv');n.focus();try{n.setSelectionRange(p,p)}catch(_){}}});
+
 const NEWS=__NEWS__;
 function buildNews(){if($('nvBody').dataset.ok)return;$('nvBody').dataset.ok='1';
   $('nvBody').innerHTML=`<h2>O que há de novo</h2><p class="ver">${esc(NEWS.ver)}</p>`+NEWS.items.map(s=>s.sep?`<h2 class="nv-sep">${esc(s.sep)}</h2>`:`<section><h3>${esc(s.t)}</h3><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>${s.go?`<button class="go" data-go="${s.go[0]}" data-arg="${s.go[2]||''}">${esc(s.go[1])}</button>`:''}</section>`).join('');
   $('nvBody').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go,a=b.dataset.arg;
-    if(g==='paths')setMode('paths',{tab:a});else if(g==='atelie'){if(a==='fullbringer'){S.race='fullbringer';tab='fullbring'}else if(a==='hollow'){S.race='hollow';tab='forma'}else if(a==='catalogo'){tab='catalogo'}else if(a==='vaizard'){S.race='shinigami';tab='vaizard';if(!S.vmask)S.vmask='pharaoh'}setMode('atelie');renderTabs();renderMirror();refreshPressed()}else setMode(g,{form:a||undefined})}}
+    if(g==='paths')setMode('paths',{tab:a});else if(g==='acts')setMode('acts');else if(g==='atelie'){if(a==='fullbringer'){S.race='fullbringer';tab='fullbring'}else if(a==='hollow'){S.race='hollow';tab='forma'}else if(a==='catalogo'){tab='catalogo'}else if(a==='vaizard'){S.race='shinigami';tab='vaizard';if(!S.vmask)S.vmask='pharaoh'}setMode('atelie');renderTabs();renderMirror();refreshPressed()}else setMode(g,{form:a||undefined})}}
 
 /* ---------- builds (guia de builds incorporado) ---------- */
 const BUILDS_SRC='builds.html';let bfReady=false,bfLoaded=false,bfQueue=[];
@@ -1336,10 +1453,10 @@ function loadBuilds(){const f=$('bf');if(bfReady)return;bfReady=true;
   if(typeof BUILDS_B64!=='undefined')f.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(BUILDS_B64),c=>c.charCodeAt(0)));
   else f.src=BUILDS_SRC}
 let navCur='atelie';
-const PG_SUB={"atelie": ["Personagem", "Monte o seu boneco com as peças do jogo"], "hollow": ["Hollows", "Builds, rotações e kits das formas Hollow"], "shinigami": ["Shinigamis", "Builds, rotações e kits das Zanpakutō"], "fullbringer": ["Fullbringers", "Builds, rotações e como pegar cada classe"], "base": ["Atributos", "Calculadora com as fórmulas do jogo"], "trees": ["Árvores", "O que pegar nas árvores e em que ordem"], "relics": ["Relíquias", "Bônus, conjuntos e onde dropar"], "paths": ["Caminhos", "Vaizard, Esquadrões e Famílias da Xcution"], "news": ["Novidades", "O que mudou na última atualização"], "level": ["Guia de upar", "Etapas, missões e onde caçar em cada nível"]};
+const PG_SUB={"atelie": ["Personagem", "Monte o seu boneco com as peças do jogo"], "hollow": ["Hollows", "Builds, rotações e kits das formas Hollow"], "shinigami": ["Shinigamis", "Builds, rotações e kits das Zanpakutō"], "fullbringer": ["Fullbringers", "Builds, rotações e como pegar cada classe"], "base": ["Atributos", "Calculadora com as fórmulas do jogo"], "trees": ["Árvores", "O que pegar nas árvores e em que ordem"], "relics": ["Relíquias", "Bônus, conjuntos e onde dropar"], "paths": ["Caminhos", "Vaizard, Esquadrões e Famílias da Xcution"], "news": ["Novidades", "O que mudou na última atualização"], "acts": ["Atividades", "Raides do Inferno, porões, esportes e motos"], "level": ["Guia de upar", "Etapas, missões e onde caçar em cada nível"]};
 function markNav(n){navCur=n;for(const b of $('mode').querySelectorAll('[data-nav]'))b.setAttribute('aria-pressed',b.dataset.nav===n);const p=PG_SUB[n];if(p&&$('pgTitle')){$('pgTitle').firstChild.nodeValue=p[0];$('pgSub').textContent=p[1]}}
 document.addEventListener('click',e=>{if(e.target.closest('#bTheme2'))$('bTheme').click()});
-function setMode(m,opt){opt=opt||{};const isR=m==='relics',isP=m==='paths',isN=m==='news',isL=m==='level',isB=m!=='atelie'&&!isR&&!isP&&!isN&&!isL;document.body.classList.toggle('level',isL);$('levelView').hidden=!isL;if(isL)buildLevel();document.body.classList.toggle('builds',isB);document.body.classList.toggle('relics',isR);document.body.classList.toggle('paths',isP);document.body.classList.toggle('news',isN);$('buildsView').hidden=!isB;$('relicsView').hidden=!isR;$('pathsView').hidden=!isP;$('newsView').hidden=!isN;if(isR)buildRelics();if(isP)buildPaths(opt.tab);if(isN)buildNews();
+function setMode(m,opt){opt=opt||{};const isR=m==='relics',isP=m==='paths',isN=m==='news',isL=m==='level',isA=m==='acts',isB=m!=='atelie'&&!isR&&!isP&&!isN&&!isL&&!isA;document.body.classList.toggle('acts',isA);$('actsView').hidden=!isA;if(isA)buildActs();document.body.classList.toggle('level',isL);$('levelView').hidden=!isL;if(isL)buildLevel();document.body.classList.toggle('builds',isB);document.body.classList.toggle('relics',isR);document.body.classList.toggle('paths',isP);document.body.classList.toggle('news',isN);$('buildsView').hidden=!isB;$('relicsView').hidden=!isR;$('pathsView').hidden=!isP;$('newsView').hidden=!isN;if(isR)buildRelics();if(isP)buildPaths(opt.tab);if(isN)buildNews();
   if(isB){loadBuilds();bfPost({rbgo:m,form:opt.form,sec:opt.sec})}
   markNav(m);try{localStorage.setItem('ra-mode',m)}catch(e){}}
 $('mode').onclick=e=>{const b=e.target.closest('[data-nav]');if(b)setMode(b.dataset.nav)};
