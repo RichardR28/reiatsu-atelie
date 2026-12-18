@@ -1,9 +1,10 @@
 name: Release
-# Ao enviar uma tag vX.Y.Z, gera o instalador e cria a Release com ele.
-# O botão "Atualizar" do app lê a Release mais recente.
+# Quando a versão em desktop/package.json muda na main, gera o instalador
+# e cria a Release vX.Y.Z com ele. O botão "Atualizar" do app lê a Release mais recente.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['desktop/package.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,23 +13,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ler versão
+        id: v
+        run: echo "ver=$(node -p "require('./desktop/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Ver se a Release já existe
+        id: ex
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.ver }}" >/dev/null 2>&1; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Release já existe"; fi
       - uses: actions/setup-node@v4
+        if: steps.ex.outputs.skip != '1'
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: desktop/package-lock.json
       - name: Instalar NSIS
+        if: steps.ex.outputs.skip != '1'
         run: sudo apt-get update && sudo apt-get install -y nsis
-      - name: Conferir versão
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          V=$(node -p "require('./desktop/package.json').version")
-          [ "v$V" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} diferente da versão v$V em desktop/package.json"; exit 1; }
       - name: Gerar instalador
+        if: steps.ex.outputs.skip != '1'
         run: cd desktop && npm ci && cd .. && ./scripts/build.sh
       - name: Criar Release
+        if: steps.ex.outputs.skip != '1'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.v.outputs.ver }}
+          name: Reiatsu Ateliê v${{ steps.v.outputs.ver }}
+          target_commitish: ${{ github.sha }}
           files: desktop/inst/*.exe
           body_path: RELEASE_NOTES.md
           fail_on_unmatched_files: true
+          make_latest: true
