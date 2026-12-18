@@ -1,3 +1,3 @@
 ## Novidades
-- Botão **Atualizar** no rodapé do menu: o app avisa quando há versão nova e se atualiza sozinho.
-- Tela Caminhos: cabeçalho com fundo sólido e cartões sem textos cortados.
+- Rodapé do menu mostra a versão instalada e se ela está **Atualizada** ou se há uma **versão nova disponível** (clique para atualizar).
+- O app confere atualizações ao abrir e depois a cada hora.
