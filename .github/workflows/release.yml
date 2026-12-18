@@ -4,7 +4,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ['desktop/package.json']
+    paths: ['desktop/package.json', '.github/workflows/release.yml']
   workflow_dispatch:
 permissions:
   contents: write
