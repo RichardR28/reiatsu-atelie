@@ -1,0 +1,6 @@
+node_modules/
+desktop/dist/
+desktop/inst/
+desktop/index.html
+dist-html/
+app/index.html

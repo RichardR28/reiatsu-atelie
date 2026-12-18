@@ -1,0 +1,34 @@
+name: Release
+# Ao enviar uma tag vX.Y.Z, gera o instalador e cria a Release com ele.
+# O botão "Atualizar" do app lê a Release mais recente.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Instalar NSIS
+        run: sudo apt-get update && sudo apt-get install -y nsis
+      - name: Conferir versão
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          V=$(node -p "require('./desktop/package.json').version")
+          [ "v$V" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} diferente da versão v$V em desktop/package.json"; exit 1; }
+      - name: Gerar instalador
+        run: cd desktop && npm ci && cd .. && ./scripts/build.sh
+      - name: Criar Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop/inst/*.exe
+          body_path: RELEASE_NOTES.md
+          fail_on_unmatched_files: true
