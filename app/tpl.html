@@ -1300,8 +1300,9 @@ const lvS={race:'shinigami',L:1,party:1,tonic:false,pass:0,relic:0,spk:18,qf:'al
 try{const s=JSON.parse(localStorage.getItem('ra-lv')||'{}');Object.assign(lvS,s,{open:null,sel:null})}catch(e){}
 const lvSave=()=>{try{const {race,L,party,tonic,pass,relic,spk,qf,cross,tsame,tother}=lvS;localStorage.setItem('ra-lv',JSON.stringify({race,L,party,tonic,pass,relic,spk,qf,cross,tsame,tother}))}catch(e){}};
 const mobXp=l=>Math.max(1,Math.round(25*Math.pow(Math.max(1,l),1.5)));
-const gShare=n=>n<=1?1:(1+Math.min(2,0.4*(n-1)))/n;
-const gapM=(u,c)=>{if(u<=8)return 1;const f=c?.5:.35;return u>=25?f:1+(f-1)*(u-8)/17};
+const gShare=n=>n<=1?1:Math.max(0.7,0.9-0.05*(n-2));
+const gapM=(u,c)=>{if(u<=8)return 1;const f=c?.15:.1;return u>=20?f:1+(f-1)*(u-8)/12};
+const lvCap=()=>lvS.party>1?3:5;
 const nf=n=>Math.round(n).toLocaleString('pt-BR');
 const fmin=s=>s<90?Math.round(s)+' s':(s/60).toFixed(1).replace('.',',')+' min';
 const fh=h=>h<1?Math.max(1,Math.round(h*60))+' min':h.toFixed(1).replace('.',',')+' h';
@@ -1338,7 +1339,7 @@ const lvCache=new Map();
 function lvEval(mobsObj,L,dung,entry,PP,key){
   const P=PP||lvS.party,mult=lvMult()*(dung?1.5:1);const ck=key?[key,L,P,lvS.spk,mult].join('|'):null;if(ck&&lvCache.has(ck))return lvCache.get(ck);
   let lo=999,hi=0,el=[],bo=[];const all=[];
-  for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;if(m.kind==='normal'){lo=Math.min(lo,m.lvl[0]);hi=Math.max(hi,m.lvl[1]);for(const p of mobsObj[k].pts)all.push({x:p[0],y:p[1],n:p[2],lv:p[3],k,xp:p[2]*mobXp(Math.min(p[3],L+5)),rs:m.resp||30})}else(m.kind==='elite'?el:bo).push(k)}
+  for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;if(m.kind==='normal'){lo=Math.min(lo,m.lvl[0]);hi=Math.max(hi,m.lvl[1]);for(const p of mobsObj[k].pts)all.push({x:p[0],y:p[1],n:p[2],lv:p[3],k,xp:p[2]*mobXp(Math.min(p[3],L+lvCap())),rs:m.resp||30})}else(m.kind==='elite'?el:bo).push(k)}
   const score=sub=>{if(!sub.length)return null;const T=lvTour(sub,0);let kills=0,xr=0,rs=0;for(const q of sub){kills+=q.n;xr+=q.xp;rs=Math.max(rs,q.rs)}const tr=T.len/RUN,fi=kills*lvS.spk/P,lap=Math.max(tr+fi,rs);return {sub,T,kills,xr,rs,tr,fi,lap,ph:xr*mult*gShare(P)*3600/lap}};
   let best=null;const N=all.length;
   if(N){const seeds=N<=24?all.map((_,i)=>i):Array.from({length:24},(_,i)=>Math.floor(i*N/24));
@@ -1372,8 +1373,8 @@ function lvMap(sp,selK){const mp=sp.map,M=LV.maps[mp];const mobsObj=sp.g?sp.g.mo
   return `<div class="lv-map"><img src="data:image/webp;base64,${M.img}" width="${M.w}" height="${M.h}" alt="Minimapa de ${esc(LV.mapnames[mp]||mp)}"><svg viewBox="0 0 ${M.w} ${M.h}"><defs><marker id="lvArr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a63"/></marker></defs>${s}</svg></div>`}
 function lvMobRows(mobsObj,L,dung){const ks=Object.keys(mobsObj).filter(k=>LV.mobs[k]).sort((a,b)=>{const A=LV.mobs[a],B=LV.mobs[b];const o={normal:0,elite:1,boss:2};return o[A.kind]-o[B.kind]||A.lvl[0]-B.lvl[0]});
   const kl={normal:'',elite:'Elite · ',boss:'Chefe · '};const km={normal:1,elite:3,boss:12};
-  return ks.map(k=>{const m=LV.mobs[k],e=mobsObj[k];const lv=m.lvl[0]===m.lvl[1]?m.lvl[0]:m.lvl[0]+'–'+m.lvl[1];const share=m.kind==='normal'?gShare(lvS.party):1;const x=mobXp(Math.min(m.lvl[0],L+5))*km[m.kind]*lvMult()*(dung?1.5:1)*share;
-    return `<button class="lv-mob ${m.kind}" data-k="${k}">${lvSprite(k,.62)}<span class="lv-mn"><b>${esc(m.name)}</b><small>${kl[m.kind]}nv ${lv} · ${nf(m.hp)} de vida · ${e.n} no mapa · volta em ${String(m.resp).replace('.',',')} s · percebe você a ${m.ag} px</small></span><span class="lv-mx"><b>${nf(x)}</b><small>XP cada${m.lvl[0]>L+5?' (limitado)':''}</small></span></button>`}).join('')}
+  return ks.map(k=>{const m=LV.mobs[k],e=mobsObj[k];const lv=m.lvl[0]===m.lvl[1]?m.lvl[0]:m.lvl[0]+'–'+m.lvl[1];const share=m.kind==='normal'?gShare(lvS.party):1;const x=mobXp(Math.min(m.lvl[0],L+lvCap()))*km[m.kind]*lvMult()*(dung?1.5:1)*share;
+    return `<button class="lv-mob ${m.kind}" data-k="${k}">${lvSprite(k,.62)}<span class="lv-mn"><b>${esc(m.name)}</b><small>${kl[m.kind]}nv ${lv} · ${nf(m.hp)} de vida · ${e.n} no mapa · volta em ${String(m.resp).replace('.',',')} s · percebe você a ${m.ag} px</small></span><span class="lv-mx"><b>${nf(x)}</b><small>XP cada${m.lvl[0]>L+lvCap()?' (limitado)':''}</small></span></button>`}).join('')}
 function lvGroupRow(sp,L){const need=XPN[L-1]||0;const mobs=sp.g?sp.g.mobs:sp.s.mobs,entry=sp.g&&sp.g.entry;
   return `<div class="lv-grp"><span>Tempo até o nível ${L+1}</span><div class="lv-seg">${[1,2,3,4,5,6].map(n=>{const e=lvEval(mobs,L,sp.dung,entry,n,sp.id);const tl=e.perH?sp.tv.min/60+need/e.perH:0;return `<b class="${n===lvS.party?'on':''}" title="${nf(e.perH)} XP/h por pessoa · ${nf(e.lapXp)} XP por volta">${n===1?'Sozinho':n+' no grupo'} <i>${e.perH?fh(tl):'—'}</i></b>`}).join('')}</div></div>`}
 function lvSpotCard(sp,L,open){const ev=sp.ev;const g=sp.g;const need=XPN[L-1]||0;const laps=ev.lapXp?Math.ceil(need/ev.lapXp):0;
@@ -1395,14 +1396,16 @@ function lvCalc(){return `<div class="lv-calc"><label>Grupo <select id="lvParty"
 function lvRules(L){
   const rows=[1,2,3,4,5,6].map(n=>`<tr${n===lvS.party?' class="on"':''}><td>${n===1?'Sozinho':n}</td><td>${Math.round(gShare(n)*100)}%</td><td>${Math.round(gShare(n)*75)}%</td><td>100%</td></tr>`).join('');
   return `<details class="lv-card lv-det"><summary><h3>Como o XP funciona (grupo, bônus e cortes)</h3><small>todas as regras do jogo que mudam o XP</small></summary>
-  <h4>Quanto cada um recebe no grupo</h4><table class="lv-t"><thead><tr><th>Jogadores</th><th>Monstro normal (quem bateu)</th><th>Monstro normal (quem não bateu)</th><th>Elite e chefe</th></tr></thead><tbody>${rows}</tbody></table>
+  <h4>Quanto cada um recebe no grupo</h4><table class="lv-t"><thead><tr><th>Jogadores</th><th>Monstro normal (quem lutou)</th><th>Monstro normal (assistência)</th><th>Elite e chefe</th></tr></thead><tbody>${rows}</tbody></table>
   <ul class="lv-ul">
-  <li><b>Quem conta como jogador na divisão:</b> quem deu o último golpe, quem causou pelo menos 5% da vida do monstro (mesmo fora do seu grupo) e os membros do seu grupo que estão a até 1.200 px e em combate.</li>
-  <li><b>Monstro normal:</b> o bolo de XP cresce 40% por jogador extra (no máximo 300% com 6) e é dividido igualmente.</li>
-  <li><b>Quem não bateu</b> leva 75% da parte. Morto ou fora de combate não leva nada.</li>
-  <li><b>Elite e chefe:</b> cada um que bateu leva 100%, sem divisão. Por isso o grupo rende mais caçando elites (×3) e chefes (×12).</li>
-  <li><b>Diferença de nível no grupo:</b> até 8 níveis abaixo do mais alto não muda nada. Depois cai aos poucos até 25 níveis abaixo: fica em 50% para quem bateu e 35% para quem não bateu. ${[12,16,20].map(u=>`${u} abaixo: ${Math.round(gapM(u,true)*100)}% / ${Math.round(gapM(u,false)*100)}%`).join(' · ')}.</li>
-  <li><b>Monstro muito acima:</b> sozinho ou em grupo, um monstro mais de 5 níveis acima de você paga como se fosse do seu nível +5.</li>
+  <li><b>Quem está ativo (desde a 0.1.54):</b> conta quem nos últimos 12 s atacou, levou ou bloqueou golpe de monstro ou curou de verdade (sem sobrecura), a até 1.200 px. Ativo recebe a parte cheia, sem penalidade para curador ou tanque. Parado/AFK recebe 0.</li>
+  <li><b>Crédito:</b> 5% da vida do monstro em dano ou suporte dá crédito cheio; quem só ajudou (assistência) leva 75% da parte.</li>
+  <li><b>Monstro normal:</b> cada ativo recebe 90% com 2 jogadores, 85% com 3, 80% com 4, 75% com 5 e 70% com 6 (antes da 0.1.54 era 70/60/55/52/50%).</li>
+  <li><b>Elite e chefe:</b> cada um que lutou leva 100%, sem divisão (a vida deles escala com o grupo). Elites valem ×3 e chefes ×12.</li>
+  <li><b>Diferença de nível no grupo:</b> conta em relação ao lutador de nível mais alto. Até 8 níveis abaixo não muda nada; depois cai até 20 níveis abaixo, onde fica em 15% (crédito) ou 10% (assistência). ${[12,16,20].map(u=>`${u} abaixo: ${Math.round(gapM(u,true)*100)}% / ${Math.round(gapM(u,false)*100)}%`).join(' · ')}.</li>
+  <li><b>Monstro muito acima:</b> sozinho, paga no máximo como seu nível +5. Em grupo, no máximo como seu nível +3 — e +0 se você estiver sendo carregado por alguém mais de 8 níveis acima.</li>
+  <li><b>Crédito de missão de chefe:</b> basta 10% em dano, cura efetiva ou golpes bloqueados/aparados; vale mesmo se você morrer ou reconectar.</li>
+  <li><b>Saque:</b> rolagens raras têm proteção de azar — quem ganhou menos raros rola primeiro.</li>
   <li><b>Monstro abaixo do seu nível:</b> não tem corte, mas o XP depende só do nível do monstro (25 × nível<sup>1,5</sup>), então rende pouco e para de dar reputação.</li>
   <li><b>Masmorras:</b> +50%. <b>Cópias de revanche:</b> depois da primeira do dia, 25%.</li>
   <li><b>Deveres:</b> cada um paga 8 abates do seu nível × o peso (1 a 1,5). Os 40 primeiros do dia pagam tudo; depois, 50%. Até 3 ativos, recarga de 5 min.</li></ul>
@@ -1411,7 +1414,7 @@ function lvRules(L){
   <li><b>Poções de Experiência:</b> XP na hora, igual a cerca de 10, 25 ou 60 abates do seu nível.</li>
   <li><b>Passivas (até +20% somadas):</b> +0,5% por assento no esquadrão, +1% por patente na Tribo, Aspecto da Ganância +8%, Códice Hollow e talento da família da Moe.</li>
   <li><b>Relíquias de XP por abate</b> (fora do teto de 20%): ${LV.xprel.map(r=>esc(r[0])+' ('+esc(r[3])+')').join(', ')}.</li></ul>
-  <p class="lv-note"><b>Como os locais são ordenados:</b> pelo tempo até o próximo nível, somando a viagem até o mapa (que você ajusta acima) ao tempo de caça. Mapas de outro reino só aparecem na frente quando o XP a mais compensa a viagem. Para cada mapa o guia testa rotas com só uma parte dos pontos de monstros e fica com a que dá mais XP por hora: às vezes vale ignorar monstros espalhados e repetir um grupo próximo. A volta nunca fica mais curta que o tempo de reaparecer dos monstros. Monstros mais de 5 níveis acima pagam como nível +5, e locais com monstros muito acima do seu nível ficam de fora.</p>
+  <p class="lv-note"><b>Como os locais são ordenados:</b> pelo tempo até o próximo nível, somando a viagem até o mapa (que você ajusta acima) ao tempo de caça. Mapas de outro reino só aparecem na frente quando o XP a mais compensa a viagem. Para cada mapa o guia testa rotas com só uma parte dos pontos de monstros e fica com a que dá mais XP por hora: às vezes vale ignorar monstros espalhados e repetir um grupo próximo. A volta nunca fica mais curta que o tempo de reaparecer dos monstros. Monstros acima do limite (+5 sozinho, +3 em grupo) pagam como esse limite, e locais com monstros muito acima do seu nível ficam de fora.</p>
   <p class="lv-note">Tempo em grupo: cada um recebe a sua parte do XP (tabela acima), a luta fica mais rápida porque o tempo por monstro é dividido entre os jogadores, mas a volta nunca fica mais curta que o tempo de os monstros reaparecerem. Por isso, em mapas pequenos, grupo grande sobe mais devagar.</p>
   <p class="lv-note">As contas usam velocidade de corrida de ${RUN} px/s sem bônus e o tempo de luta por monstro que você escolhe acima (em grupo ele é dividido pelo número de jogadores).</p></details>`}
 function lvQuests(R,b){
@@ -1499,9 +1502,9 @@ function actSports(){const SP=ACT.sports,L1=actLv,kx=25*Math.pow(L1,1.5);
   return `<div class="pv-card ac-intro"><p>${esc(SP.where)} ${SP.notes.map(esc).join(' ')}</p></div>
   <div class="ac-sports">${SP.list.map(s=>`<div class="pv-card"><h3>${esc(s.n)}</h3><div class="pv-tags">${s.modes.map(m=>`<span>${esc(m)}</span>`).join('')}</div><p>${esc(s.tag)}</p><b class="ac-lbl">Controles</b><ul class="ac-ul">${s.ctl.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="note">Fullbringer ganha XP de escola: ${esc(s.sch)}.</p></div>`).join('')}</div>
   <div class="pv-card"><h3>Recompensas</h3><label class="ac-lv">Seu nível <input type="number" id="acLv" min="1" max="100" value="${L1}"></label>
-   <table class="pv-table ac-t"><thead><tr><th>Adversário</th><th>XP ao perder</th><th>XP ao vencer</th><th>1ª vitória do dia</th><th>Vitórias depois</th></tr></thead><tbody>${SP.diff.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${nfA(kx*d[1])}</td><td>${nfA(kx*d[1]*SP.win)}</td><td>${nfA(d[2])} ienes${d[0]==='Craque'?` (+${nfA(SP.ace)} na 1ª vitória em cada esporte)`:''}</td><td>${d[3]} ienes</td></tr>`).join('')}
-   <tr><td><b>Duelo</b></td><td>${nfA(kx*SP.duel.xp)}</td><td>${nfA(kx*SP.duel.xp*SP.win)}</td><td>${SP.duel.first} ienes</td><td>${SP.duel.win} ienes (até ${SP.duel.daily} por dia)</td></tr></tbody></table>
-   <p class="note">XP = abate de um monstro normal do seu nível × 3 (Novato), 5 (Titular) ou 8 (Craque), ×1,5 se vencer. Depois de ${SP.daily_full} partidas no dia o XP cai para 25%. Partidas com menos de 25 s não pagam.</p></div>`}
+   <table class="pv-table ac-t"><thead><tr><th>Adversário</th><th>XP ao perder</th><th>XP ao vencer</th><th>1ª vitória do dia</th><th>Vitórias depois</th></tr></thead><tbody>${SP.diff.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${nfA(kx*d[1]*SP.loss)}</td><td>${nfA(kx*d[1])}</td><td>${nfA(d[2])} ienes${d[0]==='Craque'?` (+${nfA(SP.ace)} na 1ª vitória em cada esporte)`:''}</td><td>${d[3]} ienes</td></tr>`).join('')}
+   <tr><td><b>Duelo</b></td><td>${nfA(kx*SP.duel.xp*SP.loss)}</td><td>${nfA(kx*SP.duel.xp)}</td><td>${SP.duel.first} ienes</td><td>${SP.duel.win} ienes (até ${SP.duel.daily} por dia)</td></tr></tbody></table>
+   <p class="note">Desde a 0.1.54: vencer paga um abate de monstro normal do seu nível × 0,5 (Novato), 0,85 (Titular), 1,35 (Craque) ou 1,0 (duelo); perder paga 35% disso. As ${SP.daily_full} primeiras partidas do dia pagam cheio, da ${SP.daily_full+1}ª à ${SP.daily_max}ª pagam 25% e depois não dão mais XP (dá para jogar por diversão e ranking). Partidas com menos de 25 s ou menos de 2 ações não pagam.</p></div>`}
 function actMoto(){const M=ACT.moto;
   return `<div class="pv-card ac-intro"><p>${esc(M.intro)}</p><div class="opts" style="margin-top:8px">${DIRN.map((n,i)=>`<button class="opt" data-acdir="${i}" aria-pressed="${i===actMotoDir}">${n}</button>`).join('')}</div><p class="note" style="margin-top:6px">Os bonecos usam o personagem que está no Ateliê.</p></div>
   <div class="ac-motos">${M.v.map(v=>`<div class="pv-card ac-moto" style="--mc:${v.acc}"><canvas data-moto="${v.id}" width="160" height="200"></canvas><h3>${esc(v.n)}</h3><p>${esc(v.d)}</p><button class="go" data-motogo="${v.id}">Montar no Ateliê</button></div>`).join('')}</div>`}
@@ -1515,6 +1518,7 @@ function actEspada(){const E=ACT.espada;
 function actC46(){const C=ACT.c46;
   return `<div class="pv-card ac-intro"><p>${esc(C.intro)}</p></div>
   <div class="pv-card"><h3>Postos</h3><ul class="ac-ul">${C.ranks.map(r=>`<li><b>${esc(r.n)}</b>: ${esc(r.req)}</li>`).join('')}</ul></div>
+  <div class="pv-card"><h3>Salão dos Capitães e assentos</h3><ul class="ac-ul">${(C.seats||[]).map(r=>`<li><b>${esc(r[0])}</b>: ${esc(r[1])}</li>`).join('')}</ul></div>
   <div class="pv-card"><h3>Túnicas (compradas com Selos de Muken)</h3><ul class="ac-ul">${C.robes.map(r=>`<li><b>${esc(r.n)}</b> — ${r.s} selos</li>`).join('')}</ul></div>
   <div class="pv-card"><h3>Mandados do Quadro</h3><table class="pv-table ac-t"><thead><tr><th>Mandado</th><th>Reputação</th><th>Ienes</th><th>Selos</th></tr></thead><tbody>${C.warrants.map(w=>`<tr><td><b>${esc(w.n)}</b></td><td>+${w.c46}</td><td>${nfA(w.yen)}</td><td>${w.s}</td></tr>`).join('')}</tbody></table></div>
   <div class="pv-card"><h3>Vigília de Muken</h3><table class="pv-table ac-t"><thead><tr><th>Dever</th><th>Reputação</th><th>Ienes</th><th>Selos</th></tr></thead><tbody>${C.muken.map(w=>`<tr><td><b>${esc(w.n)}</b></td><td>+${w.c46}</td><td>${nfA(w.yen)}</td><td>${w.s}</td></tr>`).join('')}</tbody></table>

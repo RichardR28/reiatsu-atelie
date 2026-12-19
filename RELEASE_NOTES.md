@@ -1,16 +1,12 @@
-# Reiatsu Ateliê 1.17.0
+# Reiatsu Ateliê 1.17.1
 
-Atualização para a versão 0.1.54 do jogo.
+## Correções
+- Personagens do Ateliê voltaram a carregar (o atlas de sprites da 1.17.0 estava desalinhado).
+- Muken: a Maré do Selo é no 8º nível (Eco de Unohana) e a Fúria vem com 25% de vida.
 
-## Atividades (3 abas novas)
-- **Muken**: os 8 carcereiros-chefes da prisão da Central 46 (nível 80–96), mecânicas e acesso pela Vigília de Muken.
-- **Guerra dos Espada**: evento PvE contra os dez Espada (nível 90–130), regras, recompensas e ficha de cada um.
-- **Central 46**: postos, túnicas (Selos de Muken), mandados e a Vigília de Muken.
-
-## Conteúdo
-- **Itens**: 710 no total, com os Manuais de Treino, o Selo de Muken e a Máscara dos Juramentos Quebrados.
-- **Roupas**: 21 novas no Catálogo (loja de esportes do Takahashi, túnicas da Central 46, trajes da Orihime).
-- **Relíquias**: 16 novas da Guerra dos Espada, com o conjunto Decreto dos Dez Espada.
-- **Guia de upar**: mapas novos (Reino das Sombras dos Quincy, Muken).
-- **Builds/Árvores**: recalculadas com o rebalanceamento; Fullbring do Ichigo com os Anéis-X.
-- **Novidades**: seção completa da 0.1.54.
+## Faltava da 0.1.54
+- **Guia de upar** com as regras novas de XP em grupo: 90/85/80/75/70% por pessoa (2 a 6 jogadores), janela de atividade de 12 s, diferença de nível pelo lutador mais alto (piso 15%/10% aos 20+), limite +3 níveis em grupo.
+- **Esportes**: XP novo (0,5×/0,85×/1,35× de um abate; derrota 35%), 5 partidas cheias + 3 reduzidas por dia, filas 1v1 de basquete e futebol, futebol 4v4.
+- **Central 46**: assentos de Capitão e Tenente, 8 Sábios + 2 Juízes, mandatos de 4 semanas e decretos.
+- **Cabelo do Urahara** no Ateliê.
+- **Novidades**: XP em grupo, liberações mais longas (Shikai até 9:00, Bankai/Resurrección até 8:00, Shunkō 7:00), moto para 2, respawn na Loja Urahara, cenas animadas.
