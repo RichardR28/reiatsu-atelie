@@ -1,9 +1,16 @@
-# Reiatsu Ateliê 1.16.0
+# Reiatsu Ateliê 1.17.0
 
-## Nova aba: Itens
-- Todos os 706 itens do jogo (fora roupas e relíquias, que têm abas próprias): ferramentas, minérios, barras, gemas, madeiras, ervas, peixes, comidas, iscas, poções, materiais, peças, bolsas, consumíveis e itens de missão.
-- Cada item mostra descrição, para que serve e **como conseguir**: coleta (profissão/nível), fabricação (receita completa), loja e loja de masmorra (preço), drop de monstro (quem, raridade, chance por abate, mundo) e recompensa de missão.
-- Busca por nome/descrição/monstro/missão, filtros por categoria e por forma de obter, e ordenação.
-- Clique ou botão direito no item abre a ficha completa, incluindo no que ele é usado para fabricar.
+Atualização para a versão 0.1.54 do jogo.
 
-Dados extraídos da versão 0.1.53 do jogo.
+## Atividades (3 abas novas)
+- **Muken**: os 8 carcereiros-chefes da prisão da Central 46 (nível 80–96), mecânicas e acesso pela Vigília de Muken.
+- **Guerra dos Espada**: evento PvE contra os dez Espada (nível 90–130), regras, recompensas e ficha de cada um.
+- **Central 46**: postos, túnicas (Selos de Muken), mandados e a Vigília de Muken.
+
+## Conteúdo
+- **Itens**: 710 no total, com os Manuais de Treino, o Selo de Muken e a Máscara dos Juramentos Quebrados.
+- **Roupas**: 21 novas no Catálogo (loja de esportes do Takahashi, túnicas da Central 46, trajes da Orihime).
+- **Relíquias**: 16 novas da Guerra dos Espada, com o conjunto Decreto dos Dez Espada.
+- **Guia de upar**: mapas novos (Reino das Sombras dos Quincy, Muken).
+- **Builds/Árvores**: recalculadas com o rebalanceamento; Fullbring do Ichigo com os Anéis-X.
+- **Novidades**: seção completa da 0.1.54.
