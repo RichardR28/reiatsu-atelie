@@ -1,3 +1,7 @@
+# Reiatsu Ateliê 1.19.2
+
+- **Caminhos > Vaizard**: as máscaras agora aparecem com os desenhos do jogo. A tabela de estágios mostra a máscara do seu Hollow interior em cada estágio (de um quarto até a com chifres), e cada Linhagem mostra a sua máscara completa, evoluída e com chifres, incluindo a Linhagem do Faraó (máscara do Shinji).
+
 # Reiatsu Ateliê 1.19.1
 
 Correções no Guia de upar (rotas de farm).

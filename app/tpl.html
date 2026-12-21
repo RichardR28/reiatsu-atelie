@@ -514,6 +514,9 @@ body.sbc .side .foot button{padding:0;width:40px}
 .lv-map{position:relative;border-radius:10px;overflow:hidden;background:#000;line-height:0}
 .lv-map img{width:100%;height:auto;display:block;image-rendering:auto}
 .lv-map svg{display:block;width:100%;height:100%}
+.vz-mi{display:inline-block;background-repeat:no-repeat;image-rendering:pixelated;vertical-align:middle}
+.vz-strip{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px}.vz-strip figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 6px 4px}.vz-strip figcaption{font-size:11px;color:var(--mute)}
+.vz-td{width:46px;padding:2px 4px!important}
 .lv-zoomh{font-size:12px;color:var(--mute);margin:2px 0 -4px;line-height:1.2}
 .lv-rect{fill:rgba(107,209,122,.12);stroke:#6bd17a;stroke-width:1.5;stroke-dasharray:5 4}
 .lv-dot{stroke:#000;stroke-width:1;cursor:pointer;transition:r .15s}
@@ -1241,6 +1244,9 @@ function itAttr(s){try{const o={};s.replace(/&?"(\w+)":\s*(-?\d+)/g,(m,k,v)=>{o[
 
 /* ---------- caminhos: Vaizard, Esquadrões, Famílias ---------- */
 const PT=__PATHS__;
+const VZM_URL='vz_masks.webp',VZM={"bare_1":0,"bare_1b":1,"bare_2":2,"bare_3":3,"bare_4":4,"bare_5":5,"beak_3":6,"beak_4":7,"beak_5":8,"cross_3":9,"cross_4":10,"cross_5":11,"horn_3":12,"horn_4":13,"horn_5":14,"hornet_3":15,"hornet_4":16,"hornet_5":17,"ogre_3":18,"ogre_4":19,"ogre_5":20,"pharaoh_3":21,"pharaoh_4":22,"pharaoh_5":23,"plate_3":24,"plate_4":25,"plate_5":26,"ward_3":27,"ward_4":28,"ward_5":29};
+function vzImg(n,sz){sz=sz||56;const i=VZM[n];if(i==null)return '';const k=sz/64;return `<span class="vz-mi" style="width:${sz}px;height:${sz}px;background-image:url(${VZM_URL});background-size:${640*k}px ${192*k}px;background-position:-${(i%10)*sz}px -${Math.floor(i/10)*sz}px" role="img" aria-label="${n}"></span>`}
+function vzStrip(m,lab){const st=m==='bare'?[1,2,3,4,5]:[3,4,5];const L=['','Um quarto','Meia','Completa','Evoluída','Com chifres'];return `<div class="vz-strip">${st.map(i=>`<figure>${vzImg(m+'_'+i,lab?60:52)}<figcaption>${L[i]}</figcaption></figure>`).join('')}</div>`}
 let pvTab='vaizard',pvSq=1,pvFam='sado',pvBuilt=false;
 const PV_TABS=[['vaizard','Vaizard'],['squads','Esquadrões do Gotei'],['families','Famílias da Xcution']];
 const kindTag=k=>k==='cap'?'<span class="pv-k cap">Técnica suprema</span>':k==='choice'?'<span class="pv-k choice">Escolha</span>':'';
@@ -1262,12 +1268,12 @@ function renderVZ(B_){const V=PT.vz,X=VZX,sk=Object.fromEntries(V.skills.map(s=>
     h=`<h3 class="pv-sec">Os Oito · história principal</h3><div class="pv-grid">${X.story.map((s,i)=>card(`${i+1}. ${esc(s[0])}`,`<p>${esc(s[4])}</p><div class="pv-tier"><b>Requisitos</b><div class="d">${esc(s[3])}</div></div><div class="pv-tier"><b>Recompensa</b><div class="d">${esc(s[5])}</div></div>`,`${esc(s[1])} · nível ${s[2]}`)).join('')}</div>
       <h3 class="pv-sec">Interlúdios · reputação com os Oito</h3><div class="pv-grid">${X.inter.map(s=>card(esc(s[0]),`<p>${esc(s[3])}</p>`,`${esc(s[1])} · nível ${s[2]}`)).join('')}</div>`}
   if(vzSub==='mascara'){const M=X.mask;
-    h=`<div class="pv-grid">${card('Estágios da máscara',`<table class="pv-table"><tr><th>Estágio</th><th>Tempo</th><th>Vida</th><th>Atributos</th><th>Como pegar</th></tr>${V.stages.map((s,i)=>`<tr><td>${esc(s[1])}</td><td>${M.time[i]}</td><td>${s[3]}% da vida</td><td>+${s[4]}%</td><td>${esc(['Ainda Não É Seu','Onze Segundos','A Esteira','De Quem É a Espada','O Que Devemos a Eles'][i])}</td></tr>`).join('')}</table><p class="sub">${esc(V.s1g||'')}: com Firmeza 25. ${esc(V.s6||'')}: capítulo “A Mão”.</p>`)}
+    h=`<div class="pv-grid">${card('Estágios da máscara',`<table class="pv-table"><tr><th></th><th>Estágio</th><th>Tempo</th><th>Vida</th><th>Atributos</th><th>Como pegar</th></tr>${V.stages.map((s,i)=>`<tr><td class="vz-td">${vzImg('bare_'+(i+1),40)}</td><td>${esc(s[1])}</td><td>${M.time[i]}</td><td>${s[3]}% da vida</td><td>+${s[4]}%</td><td>${esc(['Ainda Não É Seu','Onze Segundos','A Esteira','De Quem É a Espada','O Que Devemos a Eles'][i])}</td></tr>`).join('')}</table><p class="sub" style="display:flex;align-items:center;gap:8px">${vzImg('bare_1b',32)}<span>${esc(V.s1g||'')}: com Firmeza 25. ${esc(V.s6||'')}: capítulo “A Mão”.</span></p>`)}
       ${card('Como a máscara funciona',`<ul style="margin:0;padding-left:18px"><li>${esc(M.stack)}</li><li>${esc(M.soak)}</li><li>${esc(M.fade)}</li><li>${esc(M.shatter)}</li><li>${esc(M.refill)}</li><li>Você não fica imune enquanto ela se forma (0,9 s no estágio 1 até 2,8 s no 5).</li></ul>`)}
-      ${card('Visual',`<p>Até a Meia máscara todos usam o osso liso do seu Hollow interior. A partir da Máscara completa a forma segue a máscara que você escolheu: completa com marcas de garra vermelhas sobre um olho, evoluída com duas listras grossas descendo pelos olhos e, por fim, com chifres e faixas pretas.</p><button class="go" data-wearmask="pharaoh">Ver as máscaras no boneco</button>`)}
+      ${card('Visual',`<p>Até a Meia máscara todos usam o osso liso do seu Hollow interior. A partir da Máscara completa a forma segue a máscara que você escolheu: completa com marcas de garra vermelhas sobre um olho, evoluída com duas listras grossas descendo pelos olhos e, por fim, com chifres e faixas pretas.</p><p class="sub" style="margin:8px 0 2px">Seu Hollow interior, estágio por estágio (desenhos do jogo):</p>${vzStrip('bare',1)}<button class="go" data-wearmask="pharaoh">Ver as máscaras no boneco</button>`)}
       ${card('Treinos que melhoram a máscara',V.passives.map(p=>`<div class="pv-tier"><b>${esc(p[0])}</b><div class="d">${esc(p[1])}</div></div>`).join(''))}</div>`}
   if(vzSub==='linhagens'){
-    h=`<p class="sub" style="margin:0 0 10px">${esc(X.lineage)} Patentes: ${V.masks[1].ranks.map(r=>`${esc(r[0])} (${r[1]} Marcas, nível ${r[2]})`).join(' · ')}.</p><div class="pv-grid">${V.masks.map(m=>`<div class="pv-card"><h3>${esc(m.line)}</h3><p class="sub">Máscara ${esc(m.n)} · liderada por ${esc(m.head)}</p>${m.tags.length?`<div class="pv-tags">${m.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<p>${esc(m.d||'')}</p>
+    h=`<p class="sub" style="margin:0 0 10px">${esc(X.lineage)} Patentes: ${V.masks[1].ranks.map(r=>`${esc(r[0])} (${r[1]} Marcas, nível ${r[2]})`).join(' · ')}.</p><div class="pv-grid">${V.masks.map(m=>`<div class="pv-card"><h3>${esc(m.line)}</h3><p class="sub">Máscara ${esc(m.n)} · liderada por ${esc(m.head)}</p>${vzStrip(m.id)}${m.tags.length?`<div class="pv-tags">${m.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<p>${esc(m.d||'')}</p>
         ${m.ranks.map(r=>`<div class="pv-tier"><b>${esc(r[0])}</b><small>${r[1]} Marcas · nível ${r[2]}</small><div class="d">${r[3].map(esc).join(' · ')}</div>${r[4]?`<div class="d"><b>Nova arte: ${esc(r[4][0])}</b></div>`:''}</div>`).join('')}
         ${m.id!=='bare'?`<button class="go" data-wearmask="${m.id}">Ver no boneco</button>`:''}</div>`).join('')}</div>`}
   if(vzSub==='arvore'){
