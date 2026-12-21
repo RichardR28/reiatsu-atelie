@@ -513,7 +513,8 @@ body.sbc .side .foot button{padding:0;width:40px}
 .lv-sb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;padding:4px 14px 14px}
 .lv-map{position:relative;border-radius:10px;overflow:hidden;background:#000;line-height:0}
 .lv-map img{width:100%;height:auto;display:block;image-rendering:auto}
-.lv-map svg{position:absolute;inset:0;width:100%;height:100%}
+.lv-map svg{display:block;width:100%;height:100%}
+.lv-zoomh{font-size:12px;color:var(--mute);margin:2px 0 -4px;line-height:1.2}
 .lv-rect{fill:rgba(107,209,122,.12);stroke:#6bd17a;stroke-width:1.5;stroke-dasharray:5 4}
 .lv-dot{stroke:#000;stroke-width:1;cursor:pointer;transition:r .15s}
 .lv-dot.normal{fill:#f2f2f2}.lv-dot.elite{fill:#f0b44c}.lv-dot.boss{fill:#ff4d57}
@@ -560,7 +561,9 @@ body>#levelView{grid-column:2;grid-row:3;min-height:0;border-radius:0 0 12px 12p
 .lv-qf button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .lv-story em.s{color:light-dark(#2f6aa0,#7fb8ff)}
 .lv-ag{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.35);stroke-width:.8}.lv-ag.elite{fill:rgba(240,180,76,.12);stroke:rgba(240,180,76,.6)}.lv-ag.boss{fill:rgba(255,77,87,.12);stroke:rgba(255,77,87,.6)}
-.lv-path{fill:none;stroke:#ff5a63;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:6 3;opacity:.95}
+.lv-path0{fill:none;stroke:rgba(0,0,0,.7);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.lv-path{fill:none;stroke:#ff5a63;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.lv-arr{fill:#ffe1e3;stroke:#7a0f16;stroke-width:1.2;stroke-linejoin:round}
 .lv-start circle{fill:#ff5a63;stroke:#fff;stroke-width:1.5}.lv-start text{fill:#fff;font:800 10px Inter;text-anchor:middle}
 .lv-leg i.pth{width:16px;height:0;border-radius:0;border:0;border-top:2px dashed #ff5a63}.lv-leg i.st{width:auto;height:auto;border-radius:999px;background:#ff5a63;color:#fff;font:800 10px Inter;font-style:normal;padding:0 5px;border:0}.lv-leg i.ag{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.5)}
 .lv-det summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.lv-det summary::-webkit-details-marker{display:none}
@@ -587,7 +590,7 @@ body>#levelView{grid-column:2;grid-row:3;min-height:0;border-radius:0 0 12px 12p
 .lv-leg2 span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}.lv-leg2 i{flex:none}
 .lv-leg2 i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #000}
 .lv-leg2 i.normal{background:#f2f2f2}.lv-leg2 i.elite{background:#f0b44c}.lv-leg2 i.boss{background:#ff4d57}
-.lv-leg2 i.pth{width:18px;height:0;border:0;border-top:2px dashed #ff5a63;border-radius:0}
+.lv-leg2 i.pth{width:16px;height:3px;background:#ff5a63;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
 .lv-leg2 i.st,.lv-tip i.st{width:auto;height:auto;border:0;border-radius:999px;background:#ff5a63;color:#fff;font:800 10px Inter;font-style:normal;padding:1px 6px}
 .lv-leg2 i.ag{width:12px;height:12px;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.5)}.lv-leg2 i.r{border-radius:2px;border:1.5px dashed #6bd17a;background:transparent}
 .lv-tips{display:grid;gap:8px}
@@ -1364,17 +1367,19 @@ function lvEval(mobsObj,L,dung,entry,PP,key){
   const P=PP||lvS.party,mult=lvMult()*(dung?1.5:1);const ck=key?[key,L,P,lvS.spk,mult].join('|'):null;if(ck&&lvCache.has(ck))return lvCache.get(ck);
   let lo=999,hi=0,el=[],bo=[];const all=[];
   for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;if(m.kind==='normal'){lo=Math.min(lo,m.lvl[0]);hi=Math.max(hi,m.lvl[1]);for(const p of mobsObj[k].pts)all.push({x:p[0],y:p[1],n:p[2],lv:p[3],k,xp:p[2]*mobXp(Math.min(p[3],L+lvCap())),rs:m.resp||30})}else(m.kind==='elite'?el:bo).push(k)}
-  const score=sub=>{if(!sub.length)return null;const T=lvTour(sub,0);let kills=0,xr=0,rs=0;for(const q of sub){kills+=q.n;xr+=q.xp;rs=Math.max(rs,q.rs)}const tr=T.len/RUN,fi=kills*lvS.spk/P,lap=Math.max(tr+fi,rs);return {sub,T,kills,xr,rs,tr,fi,lap,ph:xr*mult*gShare(P)*3600/lap}};
-  let best=null;const N=all.length;
+  const score=sub=>{if(!sub.length)return null;const T=lvTour(sub,0);let kills=0,xr=0,rs=0;for(const q of sub){kills+=q.n;xr+=q.xp;rs=Math.max(rs,q.rs)}const tr=T.len/RUN,fi=kills*lvS.spk/P,lap=Math.max(tr+fi,rs+lvS.spk/P);return {sub,T,kills,xr,rs,tr,fi,lap,ph:xr*mult*gShare(P)*3600/lap}};
+  let best=null;const N=all.length,cand=[];
   if(N){const seeds=N<=24?all.map((_,i)=>i):Array.from({length:24},(_,i)=>Math.floor(i*N/24));
     for(const s of seeds){const srt=all.map((q,i)=>[lvD(all[s],q),i]).sort((x,y)=>x[0]-y[0]).map(x=>all[x[1]]);
-      for(let k=1;k<=N;k+=(k<10?1:Math.max(1,Math.floor(N/12)))){const r=score(srt.slice(0,k));if(r&&(!best||r.ph>best.ph))best=r}}
-    const full=score(all);if(!best||full.ph>=best.ph*0.98)best=full}
+      for(let k=1;k<=N;k+=(k<10?1:Math.max(1,Math.floor(N/12)))){const r=score(srt.slice(0,k));if(r){cand.push(r);if(!best||r.ph>best.ph)best=r}}}
+    const full=score(all);cand.push(full);if(!best||full.ph>best.ph)best=full;
+    /* empate prático: entre rotas a até 3% do melhor XP/h, fica a que passa por mais monstros (outros jogadores disputam os mesmos) */
+    const top=best.ph;for(const r of cand)if(r.ph>=top*0.97&&(r.kills>best.kills||(r.kills===best.kills&&r.ph>best.ph)))best=r}
   let R={pts:[],len:0},kills=0,travel=0,fight=0,resp=0,lap=0,lapXp=0,perH=0;
   if(best){const sub=best.sub;let st=0;if(entry){let bd=1e18;sub.forEach((q,i)=>{const v=Math.hypot(q.x-entry[0],q.y-entry[1]);if(v<bd){bd=v;st=i}})}
     const T=lvTour(sub,st);const ord=lv2opt(sub,T.ord);let len=0;for(let i=0;i<ord.length;i++)len+=lvD(sub[ord[i]],sub[ord[(i+1)%ord.length]]);
-    R={pts:ord.map(i=>sub[i]),len};kills=best.kills;travel=len/RUN;fight=best.fi;resp=best.rs;lap=Math.max(travel+fight,resp);lapXp=best.xr*mult*gShare(P);perH=lapXp*3600/lap}
-  const out={lo,hi,el,bo,R,kills,travel,fight,resp,lap,lapXp,perH,avg:kills?lapXp/kills:0,mult,waits:resp>travel+fight,used:R.pts.length,total:N};
+    R={pts:ord.map(i=>sub[i]),len};kills=best.kills;travel=len/RUN;fight=best.fi;resp=best.rs;lap=Math.max(travel+fight,resp+lvS.spk/P);lapXp=best.xr*mult*gShare(P);perH=lapXp*3600/lap}
+  const out={lo,hi,el,bo,R,kills,travel,fight,resp,lap,lapXp,perH,avg:kills?lapXp/kills:0,mult,waits:resp+lvS.spk/P>travel+fight,used:R.pts.length,total:N};
   if(ck)lvCache.set(ck,out);return out}
 function lvTravel(race,mp){const home=LV_HOME[race],r=realmOf(mp);if(race==='vaizard'&&r==='rukongai')return {other:false,min:lvS.tsame};return r===home?{other:false,min:lvS.tsame}:{other:true,min:lvS.tother}}
 function lvSpots(race,L){
@@ -1387,14 +1392,25 @@ function lvSpots(race,L){
 function lvSprite(k,sz){const i=LV.sprites[k];if(i==null)return '<span class="lv-sp lv-sp0" style="--z:'+sz+'"></span>';return `<span class="lv-sp" style="--z:${sz};background-position:-${(i%16)*56}px -${Math.floor(i/16)*56}px"></span>`}
 function lvMap(sp,selK){const mp=sp.map,M=LV.maps[mp];const mobsObj=sp.g?sp.g.mobs:sp.s.mobs,rect=sp.g&&sp.g.rect,entry=sp.g&&sp.g.entry;
   if(!M||!M.img)return '<div class="lv-nomap">Sem minimapa no jogo para esta área.</div>';
-  const P=(x,y)=>[(x-M.ox)*M.k,(y-M.oy)*M.k];let s='';const f=v=>v.toFixed(1);
-  if(rect){const [x,y]=P(rect[0],rect[1]);s+=`<rect x="${f(x)}" y="${f(y)}" width="${f(rect[2]*M.k)}" height="${f(rect[3]*M.k)}" class="lv-rect"/>`}
-  for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;for(const p of mobsObj[k].pts){const [x,y]=P(p[0],p[1]);s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(Math.max(3,m.ag*M.k))}" class="lv-ag ${m.kind}"/>`}}
-  const R=sp.ev.R;if(R.pts.length>1){const pp=R.pts.map(p=>P(p.x,p.y));s+=`<polyline class="lv-path" points="${pp.concat([pp[0]]).map(q=>f(q[0])+','+f(q[1])).join(' ')}" marker-mid="url(#lvArr)"/>`}
-  const inR=new Set(R.pts.map(q=>q.x+','+q.y));for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;for(const p of mobsObj[k].pts){const [x,y]=P(p[0],p[1]);const r=m.kind==='normal'?3.2:5.5;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" class="lv-dot ${m.kind}${selK===k?' sel':''}${m.kind==='normal'&&!inR.has(p[0]+','+p[1])?' off':''}" data-k="${k}"><title>${esc(m.name)} · nv ${p[3]}${p[2]>1?' · ×'+p[2]:''} · percebe você a ${m.ag} px</title></circle>`}}
-  if(R.pts.length){const [x,y]=P(R.pts[0].x,R.pts[0].y);s+=`<g class="lv-start" transform="translate(${f(x)},${f(y)})"><circle r="8"/><text y="3.5">1</text></g>`}
-  if(entry){const [x,y]=P(entry[0],entry[1]);s+=`<g class="lv-entry" transform="translate(${f(x)},${f(y)})"><circle r="6"/></g>`}
-  return `<div class="lv-map"><img src="data:image/webp;base64,${M.img}" width="${M.w}" height="${M.h}" alt="Minimapa de ${esc(LV.mapnames[mp]||mp)}"><svg viewBox="0 0 ${M.w} ${M.h}"><defs><marker id="lvArr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a63"/></marker></defs>${s}</svg></div>`}
+  const P=(x,y)=>[(x-M.ox)*M.k,(y-M.oy)*M.k],f=v=>v.toFixed(1),R=sp.ev.R,inR=new Set(R.pts.map(q=>q.x+','+q.y));
+  const layer=(u,vb)=>{let s=`<image href="data:image/webp;base64,${M.img}" x="0" y="0" width="${M.w}" height="${M.h}" preserveAspectRatio="none"/>`;
+    if(rect){const [x,y]=P(rect[0],rect[1]);s+=`<rect x="${f(x)}" y="${f(y)}" width="${f(rect[2]*M.k)}" height="${f(rect[3]*M.k)}" class="lv-rect" style="stroke-width:${f(1.5*u)}"/>`}
+    for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;for(const p of mobsObj[k].pts){const [x,y]=P(p[0],p[1]);s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(Math.max(3*u,m.ag*M.k))}" class="lv-ag ${m.kind}" style="stroke-width:${f(.8*u)}"/>`}}
+    if(R.pts.length>1){const pp=R.pts.map(p=>P(p.x,p.y)),loop=pp.concat([pp[0]]),pts=loop.map(q=>f(q[0])+','+f(q[1])).join(' ');
+      s+=`<polyline class="lv-path0" points="${pts}" style="stroke-width:${f(5*u)}"/><polyline class="lv-path" points="${pts}" style="stroke-width:${f(2.4*u)}"/>`;
+      for(let i=0;i<loop.length-1;i++){const a=loop[i],b=loop[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<16*u)continue;const ux=dx/L,uy=dy/L,mx=a[0]+dx*.55,my=a[1]+dy*.55,h=6.5*u,w=4.2*u;
+        s+=`<path class="lv-arr" style="stroke-width:${f(1.2*u)}" d="M${f(mx+ux*h)} ${f(my+uy*h)}L${f(mx-ux*h*.6-uy*w)} ${f(my-uy*h*.6+ux*w)}L${f(mx-ux*h*.6+uy*w)} ${f(my-uy*h*.6-ux*w)}Z"/>`}}
+    for(const k in mobsObj){const m=LV.mobs[k];if(!m)continue;for(const p of mobsObj[k].pts){const [x,y]=P(p[0],p[1]);const r=(m.kind==='normal'?3.2:5.5)*u;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" style="stroke-width:${f(u)}" class="lv-dot ${m.kind}${selK===k?' sel':''}${m.kind==='normal'&&!inR.has(p[0]+','+p[1])?' off':''}" data-k="${k}"><title>${esc(m.name)} · nv ${p[3]}${p[2]>1?' · ×'+p[2]:''} · percebe você a ${m.ag} px</title></circle>`}}
+    if(R.pts.length){const [x,y]=P(R.pts[0].x,R.pts[0].y);s+=`<g class="lv-start" transform="translate(${f(x)},${f(y)}) scale(${f(u)})"><circle r="8"/><text y="3.5">1</text></g>`}
+    if(entry){const [x,y]=P(entry[0],entry[1]);s+=`<g class="lv-entry" transform="translate(${f(x)},${f(y)}) scale(${f(u)})"><circle r="6"/></g>`}
+    return `<svg viewBox="${vb.map(f).join(' ')}" role="img" aria-label="Minimapa de ${esc(LV.mapnames[mp]||mp)}">${s}</svg>`};
+  let out=`<div class="lv-map" style="aspect-ratio:${M.w}/${M.h}">${layer(1,[0,0,M.w,M.h])}</div>`;
+  if(R.pts.length>1){const pp=R.pts.map(p=>P(p.x,p.y));let x0=Math.min(...pp.map(q=>q[0])),x1=Math.max(...pp.map(q=>q[0])),y0=Math.min(...pp.map(q=>q[1])),y1=Math.max(...pp.map(q=>q[1]));
+    const pad=Math.max(18,.18*Math.max(x1-x0,y1-y0));x0-=pad;x1+=pad;y0-=pad;y1+=pad;const ar=M.w/M.h;let w=x1-x0,h=y1-y0;
+    if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h)/2;h=nh}
+    if(w<M.w*.6){w=Math.max(w,M.w*.14);h=w/ar;const cx=(x0+x1)/2,cy=(y0+y1)/2;x0=Math.min(Math.max(0,cx-w/2),M.w-w);y0=Math.min(Math.max(0,cy-h/2),M.h-h);
+      out+=`<div class="lv-zoomh">Zoom na rota (${Math.round(M.w/w*10)/10}×)</div><div class="lv-map lv-zoom" style="aspect-ratio:${M.w}/${M.h}">${layer(w/M.w*1.7,[x0,y0,w,h])}</div>`}}
+  return out}
 function lvMobRows(mobsObj,L,dung){const ks=Object.keys(mobsObj).filter(k=>LV.mobs[k]).sort((a,b)=>{const A=LV.mobs[a],B=LV.mobs[b];const o={normal:0,elite:1,boss:2};return o[A.kind]-o[B.kind]||A.lvl[0]-B.lvl[0]});
   const kl={normal:'',elite:'Elite · ',boss:'Chefe · '};const km={normal:1,elite:3,boss:12};
   return ks.map(k=>{const m=LV.mobs[k],e=mobsObj[k];const lv=m.lvl[0]===m.lvl[1]?m.lvl[0]:m.lvl[0]+'–'+m.lvl[1];const share=m.kind==='normal'?gShare(lvS.party):1;const x=mobXp(Math.min(m.lvl[0],L+lvCap()))*km[m.kind]*lvMult()*(dung?1.5:1)*share;
@@ -1438,7 +1454,7 @@ function lvRules(L){
   <li><b>Poções de Experiência:</b> XP na hora, igual a cerca de 10, 25 ou 60 abates do seu nível.</li>
   <li><b>Passivas (até +20% somadas):</b> +0,5% por assento no esquadrão, +1% por patente na Tribo, Aspecto da Ganância +8%, Códice Hollow e talento da família da Moe.</li>
   <li><b>Relíquias de XP por abate</b> (fora do teto de 20%): ${LV.xprel.map(r=>esc(r[0])+' ('+esc(r[3])+')').join(', ')}.</li></ul>
-  <p class="lv-note"><b>Como os locais são ordenados:</b> pelo tempo até o próximo nível, somando a viagem até o mapa (que você ajusta acima) ao tempo de caça. Mapas de outro reino só aparecem na frente quando o XP a mais compensa a viagem. Para cada mapa o guia testa rotas com só uma parte dos pontos de monstros e fica com a que dá mais XP por hora: às vezes vale ignorar monstros espalhados e repetir um grupo próximo. A volta nunca fica mais curta que o tempo de reaparecer dos monstros. Monstros acima do limite (+5 sozinho, +3 em grupo) pagam como esse limite, e locais com monstros muito acima do seu nível ficam de fora.</p>
+  <p class="lv-note"><b>Como os locais são ordenados:</b> pelo tempo até o próximo nível, somando a viagem até o mapa (que você ajusta acima) ao tempo de caça. Mapas de outro reino só aparecem na frente quando o XP a mais compensa a viagem. Para cada mapa o guia testa rotas com só uma parte dos pontos de monstros e fica com a que dá mais XP por hora: às vezes vale ignorar monstros espalhados e repetir um grupo próximo. A volta nunca fica mais curta que o tempo de reaparecer dos monstros somado ao tempo de abate (o relógio de reaparecer começa quando o monstro morre). Entre rotas com XP por hora quase igual (até 3% de diferença), o guia fica com a que passa por mais monstros, porque outros jogadores disputam os mesmos. Quando a rota é pequena, um zoom aparece abaixo do mapa. Monstros acima do limite (+5 sozinho, +3 em grupo) pagam como esse limite, e locais com monstros muito acima do seu nível ficam de fora.</p>
   <p class="lv-note">Tempo em grupo: cada um recebe a sua parte do XP (tabela acima), a luta fica mais rápida porque o tempo por monstro é dividido entre os jogadores, mas a volta nunca fica mais curta que o tempo de os monstros reaparecerem. Por isso, em mapas pequenos, grupo grande sobe mais devagar.</p>
   <p class="lv-note">As contas usam velocidade de corrida de ${RUN} px/s sem bônus e o tempo de luta por monstro que você escolhe acima (em grupo ele é dividido pelo número de jogadores).</p></details>`}
 function lvQuests(R,b){

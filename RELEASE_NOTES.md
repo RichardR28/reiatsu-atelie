@@ -1,3 +1,11 @@
+# Reiatsu Ateliê 1.19.1
+
+Correções no Guia de upar (rotas de farm).
+
+- **Monstros no lugar certo**: as posições agora vêm da cena de cada mapa do jogo, um ponto por monstro. Antes cada grupo aparecia empilhado num só ponto (ex.: 6 bandidos no mesmo lugar).
+- **Rota e setas**: o cálculo da volta passou a contar o reaparecer a partir da morte do monstro; antes ele concluía que bastava ficar parado num único monstro, e a rota sumia. Entre rotas quase iguais, fica a que passa por mais monstros.
+- **Mapa mais legível**: caminho contínuo com contorno, setas de direção em cada trecho e um zoom na rota quando ela é pequena.
+
 # Reiatsu Ateliê 1.19.0
 
 Atualização para a versão 0.1.56 do jogo.
