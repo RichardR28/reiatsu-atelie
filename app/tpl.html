@@ -57,6 +57,8 @@ body.items .wrap{display:none}body.items #bRand,body.items #bExport,body.items #
 .rq-chips button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 11px;font-size:13.5px}
 .rq-chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .rq-note{font-size:12.5px;color:var(--mute);margin-top:12px}
+.rq-tmp{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12.5px}.rq-tmp span{color:var(--mute);font-weight:700;margin-right:4px}.rq-tmp button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 9px;font:inherit;cursor:pointer}.rq-tmp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.rq-tmp a{margin-left:6px;color:var(--rc2,#8ab4ff)}
+.rq-tmpbtn{margin-top:12px;width:100%;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 10px;font:600 13px inherit;cursor:pointer;text-align:left}
 .rq-main{overflow:auto;padding:16px 22px 40px}
 .rq-count{color:var(--mute);font-size:13px;margin:6px 0 10px}
 .rq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
@@ -163,6 +165,7 @@ body.builds #bRand,body.builds #bExport,body.builds #bMint{display:none}
 <h4>Como conseguir</h4><div class="rq-chips" id="rqSrc"></div>
 <h4>Conjunto</h4><select id="rqSet"></select>
 <h4>Ordenar</h4><select id="rqSort"><option value="rec">Melhor para a build escolhida</option><option value="rar">Raridade</option><option value="drop">Mais fácil de dropar</option><option value="name">Nome</option></select>
+<button class="rq-tmpbtn" data-tmpinfo="1">⚒ Têmpera de relíquias (novo)</button>
 <p class="rq-note">As chances são por abate, como estão nos arquivos do jogo. Monstros mais de 12 níveis abaixo de você rendem menos (até 75%). Nas recompensas de evento, guerra e Arena, o jogo sorteia primeiro a raridade e depois uma peça daquela raridade.</p>
 </aside>
 <main class="rq-main"><div id="rqKit"></div><p class="rq-count" id="rqCount"></p><div class="rq-grid" id="rqGrid"></div></main>
@@ -1077,9 +1080,10 @@ function filterClothes(){let n=0;for(const b of $('cg').children){const sl=b.dat
 const RQ=__RELICS__;
 const RQ_SLOT={weapon:'Arma',head:'Cabeça',jewelry:'Joia',torso:'Torso',legs:'Pernas'};
 const RQ_RAR=['Comum','Rara','Lendária','Mítica'],RQ_RC=['#9ea3ad','#3380ff','#9e4dfa','#f5292a'],RQ_RC2=['light-dark(#5d626b,#c9ccd2)','light-dark(#1d5fd0,#6ea6ff)','light-dark(#7a2fd6,#c39bff)','light-dark(#c41d1e,#ff7a6b)'];
-const RQ_SRC=[['m','Monstros e chefes'],['a','Qualquer monstro'],['d','Loja de masmorra'],['e','Evento mundial'],['f','Guerra de facções'],['b','Arena das Almas'],['q','Missão'],['c','Artesanato e forja']];
+const RQ_SRC=[['m','Monstros e chefes'],['a','Qualquer monstro'],['d','Loja de masmorra'],['e','Evento mundial'],['f','Guerra de facções'],['w','Guerra dos Espada'],['g','Guerra do Gotei 13'],['b','Arena das Almas'],['q','Missão'],['c','Artesanato e forja']];
 const RQ_ACT={boss:'Chefe e raide',farm:'Farm e upar',pvp:'PvP duelo',gpvp:'PvP em grupo',vers:'Versátil'};
 const rqById={};RQ.r.forEach(r=>rqById[r[0]]=r);
+document.addEventListener('click',e=>{const t=e.target.closest('.rq-tmpbtn');if(t){e.preventDefault();openTemper()}});
 const rqTierCount={};RQ.r.forEach(r=>r[8].forEach(s=>{if('efb'.includes(s[0])){const k=s[0]+(s[0]==='e'?s[1]:'')+'|'+s[s[0]==='e'?2:1];rqTierCount[k]=(rqTierCount[k]||0)+1}}));
 const RQ_ODDS={e:RQ.odds.event,f:RQ.odds.fwar_win,b:RQ.odds.moba_win};
 let rqF={slot:'',rar:'',src:'',set:'',q:'',sort:'rec',form:'',act:'boss'},rqBuilt=false;
@@ -1087,6 +1091,7 @@ const pct=p=>{if(p>=.01)return (p*100).toLocaleString('pt-BR',{maximumFractionDi
 const oneIn=p=>p>0?'1 em '+Math.round(1/p).toLocaleString('pt-BR'):'';
 const rqIc=(ix,sz=40)=>{const c=32;return `background-position:-${(ix%c)*sz}px -${Math.floor(ix/c)*sz}px`};
 function rqBest(r){let b=null;for(const s of r[8]){let p=0;if(s[0]==='m')p=s[5];else if(s[0]==='a')p=s[1];else if('efb'.includes(s[0])){const k=s[0]+(s[0]==='e'?s[1]:'')+'|'+s[s[0]==='e'?2:1],t=s[s[0]==='e'?2:1];p=RQ_ODDS[s[0]][t]/10000/(rqTierCount[k]||1)}
+  else if(s[0]==='w'||s[0]==='g')p=s[2];
   else if(s[0]==='d'||s[0]==='q'||s[0]==='c')p=1;if(!b||p>b.p)b={s,p}}return b}
 function rqSrcLine(s){const k=s[0];
   if(k==='m')return `${esc(s[1])}${s[2]==='boss'?' (chefe)':s[2]==='elite'?' (elite)':''} · nv ${s[3]??'?'} · ${s[4].slice(0,2).map(i=>esc(RQ.maps[i])).join(', ')}${s[4].length>2?' +'+(s[4].length-2):''}`;
@@ -1095,9 +1100,11 @@ function rqSrcLine(s){const k=s[0];
   if(k==='e')return `Evento mundial ${esc(RQ.ev[s[1]]||s[1])} (${RQ_RAR[s[2]]})`;
   if(k==='f')return `Guerra de facções (${RQ_RAR[s[1]]})`;
   if(k==='b')return `Arena das Almas (${RQ_RAR[s[1]]})`;
+  if(k==='w')return `Guerra dos 10 Espada — vitória (${RQ_RAR[s[1]]})`;
+  if(k==='g')return `Guerra do Gotei 13 — vitória (${RQ_RAR[s[1]]})`;
   if(k==='q')return `Missão “${esc(s[1])}”${s[3]?' · nv '+s[3]:''}${s[2]?' · '+esc(s[2]):''}`;
   if(k==='c')return `${s[1]==='smithing'?'Forja':'Artesanato'} nv ${s[2]}: ${s[3].map(([n,q])=>q+'× '+esc(n)).join(', ')}`;return ''}
-function rqChance(s){const k=s[0];if(k==='m')return `${pct(s[5])} · ${oneIn(s[5])}`;if(k==='a')return `${pct(s[1])} · ${oneIn(s[1])}`;
+function rqChance(s){const k=s[0];if(k==='m')return `${pct(s[5])} · ${oneIn(s[5])}`;if(k==='a')return `${pct(s[1])} · ${oneIn(s[1])}`;if(k==='w'||k==='g')return `${pct(s[2])} por vitória · ${oneIn(s[2])}`;
   if('efb'.includes(k)){const t=s[k==='e'?2:1],key=k+(k==='e'?s[1]:'')+'|'+t,n=rqTierCount[key]||1,o=RQ_ODDS[k][t]/10000;return `${pct(o)} da raridade · ~${pct(o/n)} por sorteio`}
   if(k==='d')return 'compra';if(k==='q')return 'garantida';if(k==='c')return 'receita';return ''}
 const rqRec=()=>rqF.form&&RQ.rec[rqF.form]?RQ.rec[rqF.form][rqF.act]:null;
@@ -1137,18 +1144,35 @@ function renderRelics(){const sm=rqScoreMap(),rc=rqRec();
     <ul>${r[4].map(x=>`<li>${esc(x[1])}</li>`).join('')}</ul>
     <span class="tg">${st?`<span class="rq-tag set">Conjunto: ${esc(st[0])}</span>`:''}${fit?`<span class="rq-tag fit">Indicada para a build</span>`:''}${r[9].length?`<span class="rq-tag">Boa em ${r[9].length} build${r[9].length>1?'s':''}</span>`:''}</span>
     <span class="src">${b?rqSrcLine(b.s)+(b.s[0]!=='c'&&b.s[0]!=='q'&&b.s[0]!=='d'?' · <b>'+rqChance(b.s)+'</b>':''):(r[7]==='quest'?'Recompensa de missão de história':'Sem fonte direta')}${r[8].length>1?` · +${r[8].length-1} fonte${r[8].length>2?'s':''}`:''}</span></button>`}).join('')+(xs.length>lim?`<p class="rq-count">Mostrando ${lim}; use os filtros para ver o resto.</p>`:'')}
+function rqTmpVal(x,e){const t=x[1],v=x[2];if(!e||v==null||x[0]==='dash_charges')return esc(t);const a=Math.abs(+v);const sv=Math.round(a*(1+0.05*e)*2)/2;
+  const f=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10).replace('.',',');const re=new RegExp('(^|[^\\d,])('+f(a).replace(',','\\,')+')(?![\\d,º°])');
+  return esc(t).replace(re,(m,p,n)=>p+'<b>'+f(sv)+'</b>')}
+function rqBoHtml(r,e){return r[4].map(x=>rqTmpVal(x,e)).join('<br>')}
+const TMP_T=[['Comum',10,[[5,100],[10,90],[15,80],[25,70],[40,60]],'Aprendiz'],['Rara',35,[[20,100],[35,85],[50,75],[75,60],[120,50]],'Adepto'],['Lendária',60,[[60,100],[100,80],[150,65],[220,50],[350,35]],'Mestre'],['Mítica',80,[[150,100],[250,75],[400,55],[600,40],[1000,25]],'Soberano']];
+const TMP_M=['Fluxo','Óleo','Cinza','Essência','Selo'];
+function openTemper(){$('infoBox').innerHTML=`<button class="x" id="infoX" aria-label="Fechar">×</button><div class="rqi" style="display:flex;flex-direction:column;gap:10px">
+  <h2 id="infoT" style="margin:0;font:800 21px 'Shippori Mincho',serif;padding-right:36px">Têmpera de relíquias</h2>
+  <p style="margin:0;color:var(--mute);font-size:14px;line-height:1.5">Novo na 0.1.56. Cada nível de têmpera aumenta todos os bônus da relíquia em 5%, até +5 (+25%). Tempere numa Bigorna ou em qualquer lugar com um Kit de Artesanato na bolsa. Cada nível gasta 1 material de têmpera e ienes; se falhar, você perde o material e os ienes, mas a relíquia não perde nível.</p>
+  <ul class="ac-ul"><li><b>Materiais:</b> Fluxo (Ferraria), Óleo (Herbalismo), Cinza (Fogo), Essência (Culinária) e Selo (Artesanato, junta os quatro e uma gema lapidada). A faixa segue a raridade: Aprendiz, Adepto, Mestre e Soberano. Veja as receitas na aba Itens.</li>
+  <li><b>Bônus de chance:</b> +0,25% por nível de Ferraria ou Artesanato (o maior) acima do recomendado, até +10%.</li>
+  <li><b>XP:</b> temperar numa Bigorna dá XP de Ferraria; com o Kit, de Artesanato.</li></ul>
+  <table><thead><tr><th>Raridade</th><th>Nível rec.</th>${[1,2,3,4,5].map(i=>`<th>+${i}</th>`).join('')}</tr></thead><tbody>${TMP_T.map(([n,lv,st,f])=>`<tr><td><b>${n}</b><br><small>${f}</small></td><td>${lv}</td>${st.map(([y,c],i)=>`<td>${c}%<br><small>${TMP_M[i]} · ${nfA(y)} ¥</small></td>`).join('')}</tr>`).join('')}</tbody></table>
+  </div>`;$('infoX').onclick=closeInfo;$('infoDlg').classList.add('on')}
 function openRelic(id){const r=rqById[id];if(!r)return;const st=r[5]&&RQ.sets[r[5]];
-  const srcs=r[8].slice().sort((a,b)=>{const o='dqcefbma';return o.indexOf(a[0])-o.indexOf(b[0])||((b[5]||0)-(a[5]||0))});
+  const srcs=r[8].slice().sort((a,b)=>{const o='dqcwgefbma';return o.indexOf(a[0])-o.indexOf(b[0])||((b[5]||0)-(a[5]||0))});
   const gg={};r[9].forEach(([f,a])=>(gg[f]=gg[f]||[]).push(RQ_ACT[a]));const goods=Object.entries(gg).map(([f,as])=>`<b>${esc(RQ.forms[f][0])}</b> (${as.join(', ')})`);
   $('infoBox').innerHTML=`<button class="x" id="infoX" aria-label="Fechar">×</button><div class="rqi" style="display:flex;flex-direction:column;gap:10px">
   <div style="display:flex;gap:12px;align-items:center"><span class="rq-ic" style="${rqIc(r[6])};width:40px;height:40px;display:inline-block;flex:none"></span><div><h2 id="infoT" style="margin:0;font:800 21px 'Shippori Mincho',serif;padding-right:36px">${esc(r[1])}</h2><span style="color:${RQ_RC[r[3]]};font-weight:700">${RQ_RAR[r[3]]}</span> · ${RQ_SLOT[r[2]]}${r[10]?` · faixa mítica ${r[10]}`:''}</div></div>
-  <dl><dt>Bônus</dt><dd>${r[4].map(x=>esc(x[1])).join('<br>')}</dd></dl>
+  <dl><dt>Bônus</dt><dd id="rqBo">${rqBoHtml(r,0)}</dd></dl>
+  <div class="rq-tmp"><span>Têmpera</span>${[0,1,2,3,4,5].map(e=>`<button data-tmp="${e}" aria-pressed="${e===0}">+${e}</button>`).join('')}<a href="#" data-tmpinfo="1">como funciona</a></div>
   ${st?`<h3>Conjunto: ${esc(st[0])}</h3><p style="margin:0;color:var(--mute);font-size:13.5px">${esc(st[1]||'')}</p><div class="pieces">${st[2].map(p=>{const x=rqById[p];return `<button data-rqp="${p}" class="${p===id?'me':''}">${esc(x?x[1]:p)}</button>`}).join('')}</div>
    <table>${st[3].map(b=>`<tr><td>${b[0]} peças${b[1]?' · <b>'+esc(b[1])+'</b>':''}</td><td>${esc(b[2])}</td></tr>`).join('')}</table>`:''}
   <h3>Onde conseguir</h3>${srcs.length?`<table>${srcs.slice(0,40).map(s=>`<tr><td>${rqSrcLine(s)}${s[0]==='m'&&s[4].length>2?`<br><small style="color:var(--mute)">${s[4].map(i=>esc(RQ.maps[i])).join(' · ')}</small>`:''}</td><td class="r">${rqChance(s)}</td></tr>`).join('')}</table>${srcs.length>40?`<p style="margin:0;color:var(--mute);font-size:13px">+${srcs.length-40} fontes</p>`:''}`:`<p style="margin:0">${r[7]==='quest'?'Recompensa de uma missão de história ou da Academia.':'Sem fonte direta nos arquivos.'}</p>`}
   ${goods.length?`<h3>Recomendada para</h3><p style="margin:0;font-size:13.5px">${goods.join(' · ')}</p>`:''}
   </div>`;
   $('infoX').onclick=closeInfo;$('infoBox').querySelectorAll('[data-rqp]').forEach(b=>b.onclick=()=>openRelic(b.dataset.rqp));
+  $('infoBox').querySelectorAll('[data-tmp]').forEach(b=>b.onclick=()=>{$('rqBo').innerHTML=rqBoHtml(r,+b.dataset.tmp);$('infoBox').querySelectorAll('[data-tmp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('infoBox').querySelectorAll('[data-tmpinfo]').forEach(a=>a.onclick=e=>{e.preventDefault();openTemper()});
   $('infoDlg').classList.add('on');setTimeout(()=>$('infoX').focus(),20)}
 
 /* ---------- itens ---------- */
@@ -1523,11 +1547,26 @@ function actC46(){const C=ACT.c46;
   <div class="pv-card"><h3>Mandados do Quadro</h3><table class="pv-table ac-t"><thead><tr><th>Mandado</th><th>Reputação</th><th>Ienes</th><th>Selos</th></tr></thead><tbody>${C.warrants.map(w=>`<tr><td><b>${esc(w.n)}</b></td><td>+${w.c46}</td><td>${nfA(w.yen)}</td><td>${w.s}</td></tr>`).join('')}</tbody></table></div>
   <div class="pv-card"><h3>Vigília de Muken</h3><table class="pv-table ac-t"><thead><tr><th>Dever</th><th>Reputação</th><th>Ienes</th><th>Selos</th></tr></thead><tbody>${C.muken.map(w=>`<tr><td><b>${esc(w.n)}</b></td><td>+${w.c46}</td><td>${nfA(w.yen)}</td><td>${w.s}</td></tr>`).join('')}</tbody></table>
    <ul class="ac-ul" style="margin-top:10px">${C.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`}
-function buildActs(){const T=[['hell','Raides do Inferno'],['muken','Muken'],['espada','Guerra dos Espada'],['c46','Central 46'],['base','Porões das Divisões'],['sports','Esportes da Terra'],['moto','Motos de Bolso']];
+function actRelBtn(id,n,sub){const r=(typeof rqById!=='undefined')?rqById[id]:null;return `<button data-relic="${id}">${r?`<span class="rq-ic" style="${rqIc(r[6])};width:40px;height:40px;display:inline-block;flex:none"></span>`:''}<span><b>${esc(n)}</b><small>${esc(sub)}</small></span></button>`}
+function actRoster(R,head){return `<table class="pv-table ac-t"><thead><tr><th>${head}</th><th>Liberação</th><th>Papel</th><th>Nível</th><th>Vida</th><th>Dano base</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${r.r!=null?'Nº '+r.r+' ':''}${esc(r.n)}</b></td><td>${esc(r.f)}</td><td>${esc(r.role)}</td><td>${r.lv}</td><td>${nfA(r.hp)}</td><td>${r.dmg}</td></tr>`).join('')}</tbody></table>`}
+function actGotei(){const G=ACT.gotei;const gw=(typeof RQ!=='undefined')?RQ.r.filter(r=>r[8].some(s=>s[0]==='g')):[];
+  return `<div class="pv-card ac-intro"><p>${esc(G.intro)}</p><div class="ac-pills">${G.rules.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div></div>
+  <div class="pv-card"><h3>Os onze Capitães</h3>${actRoster(G.roster,'Capitão')}<p class="note">Vida e dano são os valores base do script; escalam com o número e o nível dos jogadores.</p></div>
+  ${gw.length?`<div class="pv-card"><h3>Recompensas (${gw.length} relíquias)</h3><div class="ac-drops">${gw.map(r=>actRelBtn(r[0],r[1],(RQ_RAR[r[3]]||'')+(r[5]?' · Mandato do Gotei 13':''))).join('')}</div></div>`:''}`}
+function actCleft(){const C=ACT.cleft;
+  return `<div class="pv-card ac-intro"><p>${esc(C.intro)}</p><p class="note" style="margin-top:8px">${esc(C.order)}</p></div>
+  ${C.bosses.map(b=>`<article class="pv-card ac-boss"><header><div><small>Chefe</small><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p></div></header><div class="ac-kpi"><div><b>${b.lv}</b><small>nível</small></div></div></article>`).join('')}
+  <div class="pv-card"><h3>Monstros que pedem atenção</h3><ul class="ac-ul">${C.mobs.map(m=>`<li><b>${esc(m[0])}</b>: ${esc(m[1])}</li>`).join('')}</ul></div>
+  <div class="pv-card"><h3>Espólios</h3><ul class="ac-ul">${C.loot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="pv-card"><h3>Loja de fragmentos</h3><div class="ac-drops">${C.relics.map(r=>actRelBtn(r[0],r[1],r[2]+' · '+r[3]+' fragmentos')).join('')}</div></div>`}
+function actNatal(){const N=ACT.natal;
+  return `<div class="pv-card ac-intro"><p>${esc(N.intro)}</p><div class="ac-pills">${N.rules.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div></div>
+  <div class="pv-card"><h3>As 6 roupas de Natal</h3><ul class="ac-ul">${N.items.map(i=>`<li>${esc(i[1])}</li>`).join('')}</ul><p class="note">Todas estão no Catálogo, em Inverno → Natal 2026, para experimentar no boneco.</p></div>`}
+function buildActs(){const T=[['hell','Raides do Inferno'],['muken','Muken'],['espada','Guerra dos Espada'],['gotei','Guerra do Gotei 13'],['cleft','Caverna da Fenda'],['c46','Central 46'],['natal','Natal 2026'],['base','Porões das Divisões'],['sports','Esportes da Terra'],['moto','Motos de Bolso']];
   $('acTabs').innerHTML=T.map(([k,n])=>`<button role="tab" data-actab="${k}" aria-selected="${k===actTab}">${n}</button>`).join('');
-  const lead={hell:'Os cinco chefes de raid do Inferno: mecânicas, vida, dano e relíquias.',muken:'A prisão da Central 46: 8 andares, um carcereiro por nível (80–96).',espada:'Evento PvE: até 30 jogadores contra os dez Espada liberados.',c46:'A câmara de leis: postos, túnicas, mandados e a Vigília de Muken.',base:'O que dá para fazer no porão de cada Divisão do Gotei 13.',sports:'Tênis, futebol e basquete nas quadras de Gakuenchō.',moto:'Os cinco modelos da Moto de Bolso do Fullbringer.'}[actTab];
+  const lead={hell:'Os cinco chefes de raid do Inferno: mecânicas, vida, dano e relíquias.',muken:'A prisão da Central 46: 8 andares, um carcereiro por nível (80–96).',espada:'Evento PvE: até 30 jogadores contra os dez Espada liberados.',c46:'A câmara de leis: postos, túnicas, mandados e a Vigília de Muken.',gotei:'Evento PvE: até 30 jogadores contra onze Capitães liberados.',cleft:'Masmorra de Rukongai (nível 35–42): Gêmeas, Mãe Suspensa e o Titã.',natal:'Árvore de Natal do Dangai: presente diário e 6 roupas.',base:'O que dá para fazer no porão de cada Divisão do Gotei 13.',sports:'Tênis, futebol e basquete nas quadras de Gakuenchō.',moto:'Os cinco modelos da Moto de Bolso do Fullbringer.'}[actTab];
   $('acLead').textContent=lead;
-  $('acBody').innerHTML=actTab==='hell'?actHell():actTab==='muken'?actMuken():actTab==='espada'?actEspada():actTab==='c46'?actC46():actTab==='base'?actBase():actTab==='sports'?actSports():actMoto();
+  $('acBody').innerHTML=actTab==='hell'?actHell():actTab==='muken'?actMuken():actTab==='espada'?actEspada():actTab==='c46'?actC46():actTab==='gotei'?actGotei():actTab==='cleft'?actCleft():actTab==='natal'?actNatal():actTab==='base'?actBase():actTab==='sports'?actSports():actMoto();
   if(actTab==='moto')actPaintMotos();}
 function actPaintMotos(){if(!MOTO_D){loadMoto().then(actPaintMotos);return}
   const s=Object.assign({},S,{race:S.race==='hollow'?'shinigami':S.race,_mprev:1});
@@ -1557,7 +1596,7 @@ function loadBuilds(){const f=$('bf');if(bfReady)return;bfReady=true;
   if(typeof BUILDS_B64!=='undefined')f.srcdoc=new TextDecoder().decode(Uint8Array.from(atob(BUILDS_B64),c=>c.charCodeAt(0)));
   else f.src=BUILDS_SRC}
 let navCur='atelie';
-const PG_SUB={"atelie": ["Personagem", "Monte o seu boneco com as peças do jogo"], "hollow": ["Hollows", "Builds, rotações e kits das formas Hollow"], "shinigami": ["Shinigamis", "Builds, rotações e kits das Zanpakutō"], "fullbringer": ["Fullbringers", "Builds, rotações e como pegar cada classe"], "base": ["Atributos", "Calculadora com as fórmulas do jogo"], "trees": ["Árvores", "O que pegar nas árvores e em que ordem"], "relics": ["Relíquias", "Bônus, conjuntos e onde dropar"], "items": ["Itens", "Todos os itens do jogo e como conseguir cada um"], "paths": ["Caminhos", "Vaizard, Esquadrões e Famílias da Xcution"], "news": ["Novidades", "O que mudou na última atualização"], "acts": ["Atividades", "Inferno, Muken, Guerra dos Espada, Central 46, porões, esportes e motos"], "level": ["Guia de upar", "Etapas, missões e onde caçar em cada nível"]};
+const PG_SUB={"atelie": ["Personagem", "Monte o seu boneco com as peças do jogo"], "hollow": ["Hollows", "Builds, rotações e kits das formas Hollow"], "shinigami": ["Shinigamis", "Builds, rotações e kits das Zanpakutō"], "fullbringer": ["Fullbringers", "Builds, rotações e como pegar cada classe"], "base": ["Atributos", "Calculadora com as fórmulas do jogo"], "trees": ["Árvores", "O que pegar nas árvores e em que ordem"], "relics": ["Relíquias", "Bônus, conjuntos e onde dropar"], "items": ["Itens", "Todos os itens do jogo e como conseguir cada um"], "paths": ["Caminhos", "Vaizard, Esquadrões e Famílias da Xcution"], "news": ["Novidades", "O que mudou na última atualização"], "acts": ["Atividades", "Inferno, Muken, Guerras Espada e Gotei, Caverna da Fenda, Central 46, Natal, porões, esportes e motos"], "level": ["Guia de upar", "Etapas, missões e onde caçar em cada nível"]};
 function markNav(n){navCur=n;for(const b of $('mode').querySelectorAll('[data-nav]'))b.setAttribute('aria-pressed',b.dataset.nav===n);const p=PG_SUB[n];if(p&&$('pgTitle')){$('pgTitle').firstChild.nodeValue=p[0];$('pgSub').textContent=p[1]}}
 document.addEventListener('click',e=>{if(e.target.closest('#bTheme2'))$('bTheme').click()});
 function setMode(m,opt){opt=opt||{};const isR=m==='relics',isP=m==='paths',isN=m==='news',isL=m==='level',isA=m==='acts',isI=m==='items',isB=m!=='atelie'&&!isR&&!isP&&!isN&&!isL&&!isA&&!isI;document.body.classList.toggle('acts',isA);$('actsView').hidden=!isA;if(isA)buildActs();document.body.classList.toggle('level',isL);$('levelView').hidden=!isL;if(isL)buildLevel();document.body.classList.toggle('items',isI);$('itemsView').hidden=!isI;if(isI)buildItems();document.body.classList.toggle('builds',isB);document.body.classList.toggle('relics',isR);document.body.classList.toggle('paths',isP);document.body.classList.toggle('news',isN);$('buildsView').hidden=!isB;$('relicsView').hidden=!isR;$('pathsView').hidden=!isP;$('newsView').hidden=!isN;if(isR)buildRelics();if(isP)buildPaths(opt.tab);if(isN)buildNews();
