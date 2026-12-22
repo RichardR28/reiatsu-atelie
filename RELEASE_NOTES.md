@@ -1,3 +1,10 @@
+# Reiatsu Ateliê 1.20.3
+
+Atualização para a versão 0.1.60 do jogo.
+
+- **Yukio**: Raios de Pixel mais largos e com mira automática, Boss Rush reduz a própria recarga. Corrigidas explicações antigas do app: duas Regras rodam juntas, e as Lâminas Digitais renovam o Bug em vez de gastá-lo.
+- **Novidades**: seção da 0.1.60.
+
 # Reiatsu Ateliê 1.20.2
 
 Atualização para a versão 0.1.59 do jogo (correções, sem rebalanceamento).
