@@ -1,3 +1,10 @@
+# Reiatsu Ateliê 1.20.2
+
+Atualização para a versão 0.1.59 do jogo (correções, sem rebalanceamento).
+
+- **Árvores**: lista das técnicas que sobem de grau de maestria só de usar em luta, sem precisar acertar.
+- **Novidades**: seção da 0.1.59.
+
 # Reiatsu Ateliê 1.20.1
 
 Atualização para a versão 0.1.58 do jogo e correções.
