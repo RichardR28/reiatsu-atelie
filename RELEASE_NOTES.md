@@ -1,3 +1,13 @@
+# Reiatsu Ateliê 1.20.0
+
+Atualização para a versão 0.1.57 do jogo.
+
+- **Builds das 10 Resurrecciones refeitas** para o novo kit: técnicas novas, as que saíram do jogo removidas, números atualizados e a seção nova **Maestria de Resurrección**, com as 17 passivas de cada forma e qual escolher em cada par para chefe, farm e PvP.
+- **Árvores**: nova árvore **Artes Arrancar** (Bala e espada). Builds recalculadas com o rebalanceamento das escolas Hollow, do Yukio e da Inoue.
+- **Caminhos › Vaizard**: patentes da Linhagem com custos e bônus novos, a patente **Cavaleiro Vaizard**, 14 nós novos na Árvore da Máscara, Selo de Retorno e Talismã de Desselar, e as atividades da 0.1.56 (treino de estrada, noite no armazém, laços com os Oito). 7ª Divisão atualizada.
+- **Atividades › Esportes**: objetivos pessoais por partida.
+- **Novidades**: seção da 0.1.57 (Senkaimon/Garganta, troca de tipo do Hollow, Academia Quincy, Shunkō).
+
 # Reiatsu Ateliê 1.19.2
 
 - **Caminhos > Vaizard**: as máscaras agora aparecem com os desenhos do jogo. A tabela de estágios mostra a máscara do seu Hollow interior em cada estágio (de um quarto até a com chifres), e cada Linhagem mostra a sua máscara completa, evoluída e com chifres, incluindo a Linhagem do Faraó (máscara do Shinji).
