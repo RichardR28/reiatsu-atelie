@@ -1,3 +1,10 @@
+# Reiatsu Ateliê 1.21.0
+
+- **Itens**: ao abrir um item, "Como conseguir" mostra a missão que o entrega: nome, nível, quem pode fazer, onde começa, em que etapa você recebe e o que concluir antes.
+- **Itens de chefes da história**: chefe, missão que libera a luta e chance por vitória (maior na primeira do dia).
+- **Relíquias de missão**: também mostram onde a missão começa.
+- **Busca**: a aba Itens encontra pelo nome da missão.
+
 # Reiatsu Ateliê 1.20.3
 
 Atualização para a versão 0.1.60 do jogo.

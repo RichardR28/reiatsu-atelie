@@ -74,7 +74,7 @@ body.items .wrap{display:none}body.items #bRand,body.items #bExport,body.items #
 .it-card .d{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it-card .src{grid-column:1/-1;font-size:12px;color:var(--ink);border-top:1px dashed var(--line);padding-top:6px;margin-top:5px;display:flex;align-items:center;gap:5px}
 .it-pill{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;color:#fff;background:var(--ic,#8a8f98)}
-.ith{display:flex;gap:9px;align-items:flex-start;border-left:3px solid var(--sc,var(--line));background:var(--soft);border-radius:0 8px 8px 0;padding:7px 10px;font-size:13.5px;line-height:1.4}
+.it-qd{margin:6px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px;line-height:1.45}.it-qd dt{color:var(--mute);font-weight:600}.it-qd dd{margin:0}@media(max-width:480px){.it-qd{grid-template-columns:1fr;gap:0 0}.it-qd dd{margin-bottom:4px}}.ith{display:flex;gap:9px;align-items:flex-start;border-left:3px solid var(--sc,var(--line));background:var(--soft);border-radius:0 8px 8px 0;padding:7px 10px;font-size:13.5px;line-height:1.4}
 .ith .ico{font-size:15px;flex:none;line-height:1.4}
 .ith b{color:var(--ink)}.ith small{color:var(--mute);font-size:12px}
 .it-used{display:flex;flex-wrap:wrap;gap:4px}.it-used span{font-size:12px;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line)}
@@ -1099,7 +1099,7 @@ const rqIc=(ix,sz=40)=>{const c=32;return `background-position:-${(ix%c)*sz}px -
 function rqBest(r){let b=null;for(const s of r[8]){let p=0;if(s[0]==='m')p=s[5];else if(s[0]==='a')p=s[1];else if('efb'.includes(s[0])){const k=s[0]+(s[0]==='e'?s[1]:'')+'|'+s[s[0]==='e'?2:1],t=s[s[0]==='e'?2:1];p=RQ_ODDS[s[0]][t]/10000/(rqTierCount[k]||1)}
   else if(s[0]==='w'||s[0]==='g')p=s[2];
   else if(s[0]==='d'||s[0]==='q'||s[0]==='c')p=1;if(!b||p>b.p)b={s,p}}return b}
-function rqSrcLine(s){const k=s[0];
+function rqSrcLine(s,full){const k=s[0];
   if(k==='m')return `${esc(s[1])}${s[2]==='boss'?' (chefe)':s[2]==='elite'?' (elite)':''} · nv ${s[3]??'?'} · ${s[4].slice(0,2).map(i=>esc(RQ.maps[i])).join(', ')}${s[4].length>2?' +'+(s[4].length-2):''}`;
   if(k==='a')return `Qualquer monstro do jogo (sorteio ${s[2]?'raro':'comum'} de relíquia)`;
   if(k==='d')return `Loja da masmorra ${esc(typeof s[1]==='number'?RQ.maps[s[1]]:s[1])}: ${s[2]} × ${esc(s[3])}`;
@@ -1108,7 +1108,7 @@ function rqSrcLine(s){const k=s[0];
   if(k==='b')return `Arena das Almas (${RQ_RAR[s[1]]})`;
   if(k==='w')return `Guerra dos 10 Espada — vitória (${RQ_RAR[s[1]]})`;
   if(k==='g')return `Guerra do Gotei 13 — vitória (${RQ_RAR[s[1]]})`;
-  if(k==='q')return `Missão “${esc(s[1])}”${s[3]?' · nv '+s[3]:''}${s[2]?' · '+esc(s[2]):''}`;
+  if(k==='q')return `Missão “${esc(s[1])}”${s[3]?' · nv '+s[3]:''}${s[2]?' · '+esc(s[2]):''}`+(full&&(s[4]||s[5])?`<br><small style="color:var(--mute)">${s[4]?esc(s[4]):''}${s[5]?` Antes, conclua: ${esc(s[5])}.`:''}</small>`:'');
   if(k==='c')return `${s[1]==='smithing'?'Forja':'Artesanato'} nv ${s[2]}: ${s[3].map(([n,q])=>q+'× '+esc(n)).join(', ')}`;return ''}
 function rqChance(s){const k=s[0];if(k==='m')return `${pct(s[5])} · ${oneIn(s[5])}`;if(k==='a')return `${pct(s[1])} · ${oneIn(s[1])}`;if(k==='w'||k==='g')return `${pct(s[2])} por vitória · ${oneIn(s[2])}`;
   if('efb'.includes(k)){const t=s[k==='e'?2:1],key=k+(k==='e'?s[1]:'')+'|'+t,n=rqTierCount[key]||1,o=RQ_ODDS[k][t]/10000;return `${pct(o)} da raridade · ~${pct(o/n)} por sorteio`}
@@ -1149,7 +1149,7 @@ function renderRelics(){const sm=rqScoreMap(),rc=rqRec();
     return `<button class="rq-card" data-rq="${r[0]}" style="--rc:${RQ_RC[r[3]]};--rc2:${RQ_RC2[r[3]]}"><span class="rq-ic" style="${rqIc(r[6])}"></span><b>${esc(r[1])}</b><span class="m">${RQ_RAR[r[3]]} · ${RQ_SLOT[r[2]]}</span>
     <ul>${r[4].map(x=>`<li>${esc(x[1])}</li>`).join('')}</ul>
     <span class="tg">${st?`<span class="rq-tag set">Conjunto: ${esc(st[0])}</span>`:''}${fit?`<span class="rq-tag fit">Indicada para a build</span>`:''}${r[9].length?`<span class="rq-tag">Boa em ${r[9].length} build${r[9].length>1?'s':''}</span>`:''}</span>
-    <span class="src">${b?rqSrcLine(b.s)+(b.s[0]!=='c'&&b.s[0]!=='q'&&b.s[0]!=='d'?' · <b>'+rqChance(b.s)+'</b>':''):(r[7]==='quest'?'Recompensa de missão de história':'Sem fonte direta')}${r[8].length>1?` · +${r[8].length-1} fonte${r[8].length>2?'s':''}`:''}</span></button>`}).join('')+(xs.length>lim?`<p class="rq-count">Mostrando ${lim}; use os filtros para ver o resto.</p>`:'')}
+    <span class="src">${b?rqSrcLine(b.s)+(b.s[0]!=='c'&&b.s[0]!=='q'&&b.s[0]!=='d'?' · <b>'+rqChance(b.s)+'</b>':''):(r[7]==='quest'?'Sem fonte no jogo atual':'Sem fonte direta')}${r[8].length>1?` · +${r[8].length-1} fonte${r[8].length>2?'s':''}`:''}</span></button>`}).join('')+(xs.length>lim?`<p class="rq-count">Mostrando ${lim}; use os filtros para ver o resto.</p>`:'')}
 function rqTmpVal(x,e){const t=x[1],v=x[2];if(!e||v==null||x[0]==='dash_charges')return esc(t);const a=Math.abs(+v);const sv=Math.round(a*(1+0.05*e)*2)/2;
   const f=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10).replace('.',',');const re=new RegExp('(^|[^\\d,])('+f(a).replace(',','\\,')+')(?![\\d,º°])');
   return esc(t).replace(re,(m,p,n)=>p+'<b>'+f(sv)+'</b>')}
@@ -1173,7 +1173,7 @@ function openRelic(id){const r=rqById[id];if(!r)return;const st=r[5]&&RQ.sets[r[
   <div class="rq-tmp"><span>Têmpera</span>${[0,1,2,3,4,5].map(e=>`<button data-tmp="${e}" aria-pressed="${e===0}">+${e}</button>`).join('')}<a href="#" data-tmpinfo="1">como funciona</a></div>
   ${st?`<h3>Conjunto: ${esc(st[0])}</h3><p style="margin:0;color:var(--mute);font-size:13.5px">${esc(st[1]||'')}</p><div class="pieces">${st[2].map(p=>{const x=rqById[p];return `<button data-rqp="${p}" class="${p===id?'me':''}">${esc(x?x[1]:p)}</button>`}).join('')}</div>
    <table>${st[3].map(b=>`<tr><td>${b[0]} peças${b[1]?' · <b>'+esc(b[1])+'</b>':''}</td><td>${esc(b[2])}</td></tr>`).join('')}</table>`:''}
-  <h3>Onde conseguir</h3>${srcs.length?`<table>${srcs.slice(0,40).map(s=>`<tr><td>${rqSrcLine(s)}${s[0]==='m'&&s[4].length>2?`<br><small style="color:var(--mute)">${s[4].map(i=>esc(RQ.maps[i])).join(' · ')}</small>`:''}</td><td class="r">${rqChance(s)}</td></tr>`).join('')}</table>${srcs.length>40?`<p style="margin:0;color:var(--mute);font-size:13px">+${srcs.length-40} fontes</p>`:''}`:`<p style="margin:0">${r[7]==='quest'?'Recompensa de uma missão de história ou da Academia.':'Sem fonte direta nos arquivos.'}</p>`}
+  <h3>Onde conseguir</h3>${srcs.length?`<table>${srcs.slice(0,40).map(s=>`<tr><td>${rqSrcLine(s,1)}${s[0]==='m'&&s[4].length>2?`<br><small style="color:var(--mute)">${s[4].map(i=>esc(RQ.maps[i])).join(' · ')}</small>`:''}</td><td class="r">${rqChance(s)}</td></tr>`).join('')}</table>${srcs.length>40?`<p style="margin:0;color:var(--mute);font-size:13px">+${srcs.length-40} fontes</p>`:''}`:`<p style="margin:0">${r[7]==='quest'?'Existe nos arquivos do jogo, mas nenhuma missão, loja ou monstro entrega ela hoje.':'Sem fonte direta nos arquivos.'}</p>`}
   ${goods.length?`<h3>Recomendada para</h3><p style="margin:0;font-size:13.5px">${goods.join(' · ')}</p>`:''}
   </div>`;
   $('infoX').onclick=closeInfo;$('infoBox').querySelectorAll('[data-rqp]').forEach(b=>b.onclick=()=>openRelic(b.dataset.rqp));
@@ -1190,9 +1190,10 @@ const IT_CATM={};IT_CAT.forEach(([k,n,c])=>IT_CATM[k]=[n,c]);
 const IT_SRC=[['gather','Coleta','#57a957','🌿'],['craft','Fabricação','#cf9d4c','🔨'],['shop','Loja','#4a9bd8','🏪'],['dungeon','Loja de masmorra','#9a6ad8','🗝️'],['drop','Drop de monstro','#d0604a','⚔️'],['quest','Missão','#d0a84a','📜'],['crate','Caixa','#9a8f84','📦'],['special','Evento/Especial','#8a8f98','✨']];
 const IT_SRCM={};IT_SRC.forEach(([k,n,c,i])=>IT_SRCM[k]=[n,c,i]);
 const itF={q:'',cat:'',src:'',sort:'cat'};let itBuilt=false;
-function itSrcKeys(e){const s=new Set();for(const h of e.how){let t=h.t;if(t==='npcshop')t='shop';if(t==='questgeneric')t='quest';if(t==='questgeneric'||t==='quest')t='quest';s.add(t)}return s}
+function itSrcKeys(e){const s=new Set();for(const h of e.how){let t=h.t;if(t==='npcshop')t='shop';if(t==='questgeneric')t='quest';if(t==='questmore')t='quest';if(t==='rematch'){s.add('quest');t='drop'}if(t==='vendor')t='shop';if(t==='unused'||t==='reward')t='special';s.add(t)}return s}
+const itSrcK=t=>({npcshop:'shop',questgeneric:'quest',questmore:'quest',rematch:'drop',vendor:'shop'})[t]||t;
 const itHayC={};
-const itHay=e=>(e.name+' '+(e.desc||'')+' '+e.catName+' '+(e.useLabel||'')+' '+e.how.map(h=>[h.who,h.q,h.npc,h.where,h.dungeon,h.prof,h.r&&h.r.outs,h.r&&h.r.ins,(h.worlds||[]).join(' ')].filter(Boolean).join(' ')).join(' ')+' '+(e.used||[]).join(' ')).toLowerCase();
+const itHay=e=>(e.name+' '+(e.desc||'')+' '+e.catName+' '+(e.useLabel||'')+' '+e.how.map(h=>[h.who,h.q,h.boss&&h.t==='rematch'?h.boss:'',h.npc,h.reg,h.hint,h.t==='quest'?'missão':'',h.where,h.dungeon,h.prof,h.r&&h.r.outs,h.r&&h.r.ins,(h.worlds||[]).join(' ')].filter(Boolean).join(' ')).join(' ')+' '+(e.used||[]).join(' ')).toLowerCase();
 function buildItems(){if(itBuilt)return;itBuilt=true;
   const present=new Set(IT.items.map(e=>e.cat));
   const chips=(id,list,key,all)=>{$(id).innerHTML=[['',all],...list].map(([v,n])=>`<button data-v="${v}" aria-pressed="${itF[key]===v}">${n}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;itF[key]=b.dataset.v;for(const x of $(id).children)x.setAttribute('aria-pressed',x.dataset.v===itF[key]);renderItems()}};
@@ -1204,8 +1205,8 @@ function buildItems(){if(itBuilt)return;itBuilt=true;
   $('itGrid').onclick=open;$('itGrid').oncontextmenu=open;
   renderItems()}
 const IT_CORDER={};IT_CAT.forEach((c,i)=>IT_CORDER[c[0]]=i);
-function itSrcShort(e){const h=e.how[0];if(!h)return'';const m=IT_SRCM[h.t==='npcshop'?'shop':h.t==='questgeneric'?'quest':h.t]||IT_SRCM.special;let txt=m[0];
-  if(h.t==='gather')txt=`${h.prof} nv ${h.lvl}`;else if(h.t==='craft')txt=`${h.r.prof} nv ${h.r.lvl}`;else if(h.t==='shop')txt=h.price?`Loja · ${nfA(h.price)} ienes`:'Loja';else if(h.t==='dungeon')txt=`Masmorra · ${h.cost} frag.`;else if(h.t==='drop')txt=`Drop · ${h.who.split(',')[0]}`;else if(h.t==='quest')txt=h.q?`Missão: ${h.q}`:'Missão';else if(h.t==='crate')txt='Caixa';else if(h.t==='special')txt='Evento/especial';else if(h.t==='questgeneric')txt='Missão';
+function itSrcShort(e){const h=e.how[0];if(!h)return'';const m=IT_SRCM[itSrcK(h.t)]||IT_SRCM.special;let txt=m[0];
+  if(h.t==='gather')txt=`${h.prof} nv ${h.lvl}`;else if(h.t==='craft')txt=`${h.r.prof} nv ${h.r.lvl}`;else if(h.t==='shop')txt=h.price?`Loja · ${nfA(h.price)} ienes`:'Loja';else if(h.t==='dungeon')txt=`Masmorra · ${h.cost} frag.`;else if(h.t==='drop')txt=`Drop · ${h.who.split(',')[0]}`;else if(h.t==='quest')txt=h.q?`Missão: ${h.q}`:'Missão';else if(h.t==='rematch')txt=`Chefe · ${h.boss}`;else if(h.t==='vendor')txt=`${h.cost} ${h.cur}`;else if(h.t==='reward')txt=h.txt;else if(h.t==='unused')txt='Sem uso no jogo atual';else if(h.t==='crate')txt='Caixa';else if(h.t==='special')txt='Fonte não identificada';else if(h.t==='questgeneric')txt='Missão';
   const extra=e.how.length>1?` +${e.how.length-1}`:'';return `<span class="ico">${m[2]}</span><span>${esc(txt)}${extra}</span>`}
 function renderItems(){
   let xs=IT.items.filter(e=>(!itF.cat||e.cat===itF.cat)&&(!itF.src||itSrcKeys(e).has(itF.src))&&(!itF.q||(itHayC[e.id]??=itHay(e)).includes(itF.q)));
@@ -1216,7 +1217,10 @@ function renderItems(){
   const lim=600;const cc=c=>(IT_CATM[c]||['',''])[1];
   $('itGrid').innerHTML=xs.slice(0,lim).map(e=>`<button class="rq-card it-card" data-it="${esc(e.id)}" style="--ic:${cc(e.cat)}"><span class="it-ic" style="${itIc(e.ic)}"></span><b>${esc(e.name)}</b><span class="cat">${esc(e.catName)}</span>${e.desc?`<span class="d">${esc(e.desc)}</span>`:''}<span class="src">${itSrcShort(e)}</span></button>`).join('')+(xs.length>lim?`<p class="rq-count">Mostrando ${lim}; refine com a busca ou os filtros.</p>`:'');
 }
-function itHowHtml(h,e){const m=IT_SRCM[h.t==='npcshop'?'shop':h.t==='questgeneric'?'quest':h.t]||IT_SRCM.special;const sc=m[1],ic=m[2];let body='';
+const IT_QROLE={rew:'Recompensa ao concluir a missão',mid:'Você recebe durante a missão',start:'Você recebe ao aceitar a missão'};
+function itQuestHtml(h){const tg=[h.lvl?`nível ${h.lvl}`:'',h.who,h.story?'história':'',h.reg].filter(Boolean).map(esc).join(' · ');
+  return `<b>Missão: ${esc(h.q||'')}</b>${tg?`<br><small>${tg}</small>`:''}<dl class="it-qd">${h.role?`<dt>Quando</dt><dd>${IT_QROLE[h.role]}${h.step?`, na etapa “${esc(h.step.replace(/\.$/,''))}”`:''}.</dd>`:''}${h.hint?`<dt>Onde começa</dt><dd>${esc(h.hint)}</dd>`:''}${h.pre&&h.pre.length?`<dt>Antes, conclua</dt><dd>${h.pre.map(esc).join(', ')}</dd>`:''}</dl>`}
+function itHowHtml(h,e){const m=IT_SRCM[itSrcK(h.t)]||IT_SRCM.special;const sc=m[1],ic=m[2];let body='';
   if(h.t==='gather')body=`<b>Coleta</b> — ${esc(h.prof)}, nível ${h.lvl}${h.xp?` <small>(${h.xp} XP)</small>`:''}${h.crystal?' <small>(nó de cristal)</small>':''}`;
   else if(h.t==='craft'){const r=h.r;body=`<b>Fabricação</b> — ${esc(r.prof)} nível ${r.lvl} <small>· ${esc(r.station)} · ${r.xp} XP</small><br><small>${esc(r.ins)} → ${esc(r.outs)}</small>`}
   else if(h.t==='shop')body=`<b>Loja geral</b>${h.price?` — ${nfA(h.price)} ienes`:''}`;
@@ -1224,9 +1228,14 @@ function itHowHtml(h,e){const m=IT_SRCM[h.t==='npcshop'?'shop':h.t==='questgener
   else if(h.t==='dungeon')body=`<b>Loja da masmorra</b> — ${esc(h.dungeon)} <small>(${esc(h.world)})</small> — ${h.cost} fragmentos`;
   else if(h.t==='crate')body=`<b>Caixa</b> — encontrado em caixas/baús`;
   else if(h.t==='drop')body=`<b>Drop</b> — ${esc(h.who)}${h.boss?' <small>(chefe)</small>':''}<br><small>${esc(h.tier)}${h.rate?` · ${esc(h.rate)} por abate`:''}${h.worlds&&h.worlds.length?` · ${esc(h.worlds.join(', '))}`:''}</small>`;
-  else if(h.t==='quest')body=`<b>Missão</b> — ${esc(h.q||'')}${h.npc?`<br><small>${esc(h.npc)}${h.where?` · ${esc(h.where)}`:''}${h.lvl?` · nível ${h.lvl}`:''}</small>`:''}`;
+  else if(h.t==='quest')body=itQuestHtml(h);
+  else if(h.t==='questmore')body=`<b>E mais ${h.n} ${h.n===1?'missão':'missões'}</b> <small>também ${h.n===1?'dá':'dão'} este item</small>`;
+  else if(h.t==='rematch')body=`<b>Chefe: ${esc(h.boss)}</b> <small>· nível ${h.lvl}</small><br><small>Chance de ${pct(h.daily)} na primeira vitória do dia e ${pct(h.base)} nas seguintes. Vale na luta da missão e na revanche.</small>${h.q?`<dl class="it-qd"><dt>Libera na missão</dt><dd>${esc(h.q)}${h.who?` (${esc(h.who)})`:''}</dd>${h.hint?`<dt>Onde começa</dt><dd>${esc(h.hint)}</dd>`:''}</dl>`:''}`;
+  else if(h.t==='unused')body=`<b>Sem fonte no jogo atual</b><br><small>O item existe nos arquivos, mas nenhuma missão, loja ou monstro entrega ele hoje.</small>`;
   else if(h.t==='questgeneric')body=`<b>Missão</b> — recompensa ou objetivo de uma missão`;
-  else if(h.t==='special')body=e.cat==='misc'?`<b>Item de missão/objetivo</b> — obtido durante a história`:`<b>Fonte especial</b> — evento, recompensa ou loja especial`;
+  else if(h.t==='vendor')body=`<b>Comprado de ${esc(h.who)}</b><br><small>${h.cost} ${esc(h.cur)}${h.req?` · ${esc(h.req)}`:''}</small>`;
+  else if(h.t==='reward')body=esc(h.txt);
+  else if(h.t==='special')body=`<b>Fonte não identificada</b><br><small>Os arquivos do jogo não mostram de onde este item vem.</small>`;
   return `<div class="ith" style="--sc:${sc}"><span class="ico">${ic}</span><div>${body}</div></div>`}
 function openItem(id){const e=itById[id];if(!e)return;const col=(IT_CATM[e.cat]||['','#8a8f98'])[1];
   const val=e.value!=null&&e.value>0?(e.value>=1?nfA(Math.round(e.value)):'<1'):null;

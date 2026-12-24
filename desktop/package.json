@@ -1,7 +1,7 @@
 {
   "name": "reiatsu-atelie",
   "productName": "Reiatsu Atelie",
-  "version": "1.20.3",
+  "version": "1.21.0",
   "description": "Reiatsu Atelie - montador de personagens do Reiatsu Online",
   "main": "main.js",
   "author": "Reiatsu Atelie",
