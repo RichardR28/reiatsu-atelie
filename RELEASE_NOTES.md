@@ -1,3 +1,10 @@
+# Reiatsu Ateliê 1.22.0
+
+- **Builds com sustentação simulada**: cada build mostra quanto tempo aguenta a rotação, contando recargas, Reiryoku, Vigor e dreno, e quais técnicas segurar quando a reserva cai.
+- **12 builds refeitas** por causa disso: Lobo (chefe, farm, versátil), Zangetsu (chefe, farm), Nozarashi (chefe, duelo), Kazeshini, Santa Teresa, Pantera e Fornicarás (chefe) e Yukio (farm). Árvores, relíquias e máscaras recomendadas acompanham.
+- **Correção**: o app dizia que algumas builds sustentavam a rotação inteira quando o Reiryoku acabava em menos de 1 minuto.
+- **Listas**: Relíquias, Itens e Catálogo de roupas carregam 100 por vez, com botão para mais 50.
+
 # Reiatsu Ateliê 1.21.0
 
 - **Itens**: ao abrir um item, "Como conseguir" mostra a missão que o entrega: nome, nível, quem pode fazer, onde começa, em que etapa você recebe e o que concluir antes.
