@@ -1,0 +1,24 @@
+<style>
+#planner{margin:16px auto;border:1px solid var(--acc);padding:16px;border-radius:14px}
+#planner summary{cursor:pointer;font-weight:bold}
+#planner .filters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+#planner input,#planner select{font:inherit;padding:8px;border:1px solid #8888;border-radius:8px;background:#181920;color:#fff}
+#planner input[type=number]{width:82px}
+#planSearch{flex:1;min-width:150px}
+#planRows{max-height:46vh;overflow:auto}
+#planRows details{border-top:1px solid #8885;padding:10px 2px;line-height:1.5}
+#planRows small{display:block;color:var(--acc)}
+#planRows p{margin:5px 0}
+</style>
+<details id="planner" open>
+<summary>Planejar progressão e consultar habilidades</summary>
+<div class="filters">
+<label>Nível <input id="planLevel" type="number" min="1" max="100" value="1"></label>
+<select id="planMode" aria-label="Conteúdo"><option value="now">Até o nível</option><option value="next">Próximos níveis</option><option value="all">Árvore completa</option><option value="kit">Habilidades da forma</option></select>
+<select id="planSchool" aria-label="Escola"></select>
+<input type="search" id="planSearch" placeholder="Buscar técnica, efeito ou missão" aria-label="Buscar técnica, efeito ou missão">
+</div>
+<p id="planStats" aria-live="polite"></p>
+<div id="planRows" tabindex="0"></div>
+<small>Os níveis seguem a ordem sugerida da build. Os pontos somam as escolhas principais e extras até o nível informado. Confira as missões antes de investir.</small>
+</details>

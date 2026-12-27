@@ -171,7 +171,7 @@ body.builds #bRand,body.builds #bExport,body.builds #bMint{display:none}
 <main class="rq-main"><div id="rqKit"></div><p class="rq-count" id="rqCount"></p><div class="rq-grid" id="rqGrid"></div></main>
 </div></div>
 <div id="itemsView" hidden>
-<div class="rq-head"><div><h2>Itens</h2><p>Todos os itens do jogo (sem contar roupas e relíquias, que têm abas próprias) com descrição, para que serve e como conseguir. Clique num item — ou use o botão direito — para ver todos os detalhes.</p></div></div>
+<div class="rq-head"><div><h2>Itens</h2><button class="gu-open" data-guidebook="craft">Profissões e receitas →</button><p>Todos os itens do jogo (sem contar roupas e relíquias, que têm abas próprias) com descrição, para que serve e como conseguir. Clique num item — ou use o botão direito — para ver todos os detalhes.</p></div></div>
 <div class="rq-body">
 <aside class="rq-side">
 <input id="itQ" type="search" placeholder="Buscar nome, descrição, monstro, missão…" aria-label="Buscar item">
@@ -1175,6 +1175,7 @@ function openRelic(id){const r=rqById[id];if(!r)return;const st=r[5]&&RQ.sets[r[
   ${st?`<h3>Conjunto: ${esc(st[0])}</h3><p style="margin:0;color:var(--mute);font-size:13.5px">${esc(st[1]||'')}</p><div class="pieces">${st[2].map(p=>{const x=rqById[p];return `<button data-rqp="${p}" class="${p===id?'me':''}">${esc(x?x[1]:p)}</button>`}).join('')}</div>
    <table>${st[3].map(b=>`<tr><td>${b[0]} peças${b[1]?' · <b>'+esc(b[1])+'</b>':''}</td><td>${esc(b[2])}</td></tr>`).join('')}</table>`:''}
   <h3>Onde conseguir</h3>${srcs.length?`<table>${srcs.slice(0,40).map(s=>`<tr><td>${rqSrcLine(s,1)}${s[0]==='m'&&s[4].length>2?`<br><small style="color:var(--mute)">${s[4].map(i=>esc(RQ.maps[i])).join(' · ')}</small>`:''}</td><td class="r">${rqChance(s)}</td></tr>`).join('')}</table>${srcs.length>40?`<p style="margin:0;color:var(--mute);font-size:13px">+${srcs.length-40} fontes</p>`:''}`:`<p style="margin:0">${r[7]==='quest'?'Existe nos arquivos do jogo, mas nenhuma missão, loja ou monstro entrega ela hoje.':'Sem fonte direta nos arquivos.'}</p>`}
+  ${locaisOficiais('reliquias',r[0])}
   ${goods.length?`<h3>Recomendada para</h3><p style="margin:0;font-size:13.5px">${goods.join(' · ')}</p>`:''}
   </div>`;
   $('infoX').onclick=closeInfo;$('infoBox').querySelectorAll('[data-rqp]').forEach(b=>b.onclick=()=>openRelic(b.dataset.rqp));
@@ -1183,6 +1184,13 @@ function openRelic(id){const r=rqById[id];if(!r)return;const st=r[5]&&RQ.sets[r[
   $('infoDlg').classList.add('on');setTimeout(()=>$('infoX').focus(),20)}
 
 /* ---------- itens ---------- */
+const fontesOficiais=__OFICIAIS__;
+function locaisOficiais(tipo,id){
+  const linhas=fontesOficiais[tipo][id];
+  if(!linhas?.length)return '';
+  return `<details style="margin:10px 0"><summary style="cursor:pointer;color:var(--gold);font-weight:600">Onde farmar · ${linhas.length} ${linhas.length===1?'registro':'registros'}</summary>
+  <p style="color:var(--mute);font-size:13px">Fonte: banco de dados oficial de Reiatsu Online. A chance vale por abate. A média não garante o drop.</p>
+  <ul style="list-style:none;padding:0;max-height:38vh;overflow:auto" tabindex="0">${linhas.map(([local,taxa])=>`<li style="padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45">${esc(local)}<br><strong>${esc(taxa)}</strong></li>`).join('')}</ul></details>`}
 const IT=__ITEMS__;const IT_COLS=IT.cols;const IT_CELL=IT.cell;
 const itById={};IT.items.forEach(e=>itById[e.id]=e);
 const itIc=(ic,sz=IT_CELL)=>ic==null?'':`background-image:url('items_atlas.webp');background-size:${IT_COLS*sz}px auto;background-position:-${(ic%IT_COLS)*sz}px -${Math.floor(ic/IT_COLS)*sz}px;width:${sz}px;height:${sz}px`;
@@ -1254,6 +1262,7 @@ function openItem(id){const e=itById[id];if(!e)return;const col=(IT_CATM[e.cat]|
   ${e.useLabel?`<dl><dt>O que faz</dt><dd>${esc(e.useLabel)}</dd></dl>`:''}
   ${e.attr?`<dl><dt>Bônus</dt><dd>${esc(itAttr(e.attr))}</dd></dl>`:''}
   <h3>Como conseguir</h3><div style="display:flex;flex-direction:column;gap:7px">${e.how.map(h=>itHowHtml(h,e)).join('')}</div>
+  ${locaisOficiais('itens',e.id)}
   ${e.used&&e.used.length?`<h3>Usado para fabricar</h3><div class="it-used">${e.used.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:''}
   ${(val||e.stack)?`<p style="margin:0;color:var(--mute);font-size:12.5px;border-top:1px dashed var(--line);padding-top:8px">${val?`Vende para o mercador por ~${val} ienes. `:''}${e.stack&&e.stack>1?`Empilha até ${nfA(e.stack)}.`:(e.stack===1?'Não empilha.':'')}</p>`:''}
   </div>`;
@@ -1505,7 +1514,7 @@ function renderLevel(){
   if(!lvS.open||(lvS.open!=='-'&&!list.some(s=>s.id===lvS.open)))lvS.open=list[0]&&list[0].id;
   const best=list[0];const cap=L>=100;const dutyH=16*8*mobXp(L)*lvMult();
   const bm=best?Object.keys(best.g?best.g.mobs:best.s.mobs).filter(k=>LV.mobs[k]&&LV.mobs[k].kind==='normal'):[];
-  $('lvBody').innerHTML=`<div class="lv-head"><div><h2>Guia de upar</h2><p>Onde caçar, quanto XP cada volta dá e as missões de cada etapa.</p></div><div class="lv-races" role="tablist">${LV_RACES.map(([k,t])=>`<button role="tab" data-lvr="${k}" aria-selected="${k===R}">${t}</button>`).join('')}</div></div>
+  $('lvBody').innerHTML=`<div class="lv-head"><div><h2>Guia de upar</h2><button class="gu-open" data-guidebook="areas" data-level="${L}">Áreas de caça →</button><p>Onde caçar, quanto XP cada volta dá e as missões de cada etapa.</p></div><div class="lv-races" role="tablist">${LV_RACES.map(([k,t])=>`<button role="tab" data-lvr="${k}" aria-selected="${k===R}">${t}</button>`).join('')}</div></div>
   <div class="lv-lvl"><button data-lvd="-5" aria-label="Menos 5 níveis">«</button><button data-lvd="-1" aria-label="Menos 1 nível">‹</button><div class="lv-ln"><small>Seu nível</small><input type="number" id="lvNum" min="1" max="100" value="${L}"></div><button data-lvd="1" aria-label="Mais 1 nível">›</button><button data-lvd="5" aria-label="Mais 5 níveis">»</button><input type="range" id="lvRange" min="1" max="100" value="${L}" aria-label="Nível"><div class="lv-need"><b>${cap?'Nível máximo':nf(need)+' XP'}</b><small>${cap?'':'para o nível '+(L+1)}</small></div></div>
   <div class="lv-grid"><nav class="lv-bands" aria-label="Etapas">${B.map(x=>`<button data-lvb="${x.lo}" aria-current="${x===b}"><span>${x.lo===x.hi?x.lo:x.lo+'–'+x.hi}</span><b>${esc(x.t)}</b></button>`).join('')}</nav>
   <div class="lv-main">
@@ -1912,5 +1921,5 @@ new MutationObserver(ov).observe(document.documentElement,{attributes:true,attri
   setTimeout(()=>check(true),3000); setInterval(()=>check(true),3600000);
 })();
 </script>
-</body>
+__GUIA_HTML__</body>
 </html>

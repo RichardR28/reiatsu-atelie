@@ -1,0 +1,147 @@
+<style>
+.gu-open,#gu button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:600;cursor:pointer}
+.gu-open{margin-top:6px;box-shadow:inset 3px 0 #cf8549}
+#gu{width:min(920px,94vw);height:min(770px,92vh);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#gu[open]{display:flex;flex-direction:column}
+#gu::backdrop{background:#090e19aa}
+#gu header,#gu .controls,#gu footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px}
+#gu header,#gu footer{justify-content:space-between}
+#gu h2{margin:0;font-size:20px}
+#gu .controls{background:var(--soft)}
+#gu input,#gu select{min-width:0;background:var(--panel);color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#guQ{flex:1 1 210px}#guLevel{width:83px}
+#gu small{color:var(--mute);font-size:13px}
+#guList{flex:1;overflow:auto;padding:0 18px}
+#gu article{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.5;font-size:14px}
+#gu article b{font-size:16px}
+#gu article span{float:right;border-radius:7px;background:var(--soft);padding:2px 7px;font-weight:bold;margin-left:8px}
+#gu p{margin:4px 0}
+#gu footer{border-top:1px solid var(--line)}
+#gu button:disabled{opacity:.4;cursor:default}
+#gu [hidden]{display:none!important}
+#gu .batch{background:var(--soft);border-radius:10px;padding:10px;margin-top:9px}
+#gu summary{cursor:pointer;font-weight:600}
+#gu .batch input{width:108px;margin:8px 0}
+#gu .batch select{max-width:100%}
+#gu [data-material]{padding:5px 9px;margin:3px 0;text-decoration:underline;text-underline-offset:3px}
+#gu [data-material]:hover,#gu #guRoute{border-color:#cf8549}
+#gu .step{color:var(--mute);font-weight:600}
+</style>
+<dialog id="gu" aria-labelledby="guTitle">
+<header><h2 id="guTitle"></h2><button type="button" id="guClose">Fechar ×</button></header>
+<div class="controls">
+<input type="search" id="guQ" aria-label="Buscar no guia">
+<button id="guRoute">Rota de evolução</button><select id="guProf" aria-label="Profissão"></select>
+<label>Nível <input type="number" min="1" id="guLevel" placeholder="Todos"></label>
+<select id="guOrder" aria-label="Ordenação"></select>
+<small id="guHelp"></small>
+</div>
+<div id="guList" tabindex="0"></div>
+<footer><small id="guCount" aria-live="polite"></small><div><button id="guPrev">Anterior</button> <button id="guNext">Próxima</button></div></footer>
+</dialog>
+<script>
+(()=>{
+const data=__GUIAS__, el=id=>document.getElementById('gu'+id);
+const dlg=el(''), q=el('Q'), prof=el('Prof'), level=el('Level'), order=el('Order');
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names=[...new Set(data.profissoes.map(r=>r[0]))].sort((a,b)=>a.localeCompare(b,'pt'));
+prof.add(new Option('Todas as profissões',''));
+names.forEach(n=>prof.add(new Option(n,n)));
+let area=false, page=0;
+
+ const route=el('Route');
+ function milestones(n){
+   const choices=data.profissoes.filter(r=>r[0]===prof.value).sort((a,b)=>a[1]-b[1]||b[2]-a[2]);
+   const steps=[];
+   for(const r of choices){
+     if(!steps.length||r[2]>steps.at(-1)[2])steps.push(r);
+   }
+   return steps.filter((r,i)=>!(n>0)||!steps[i+1]||steps[i+1][1]>n);
+ }
+ function materials(r,lots){
+   return r[6].map(([id,name,count])=>`<button type="button" data-material="${id}">${count*lots}× ${safe(name)}</button>`).join(' ');
+ }
+ function calculator(r){
+   const options=r[7].map(([,name],i)=>`<option value="${i}">${safe(name)}</option>`).join('');
+   return `<details class="batch" data-row="${data.profissoes.indexOf(r)}"><summary>Calcular materiais</summary>
+   <label>Quantidade desejada <input type="number" value="1" min="1" max="999999" step="1"></label>
+   <select aria-label="Produto desejado" ${r[7].length===1?'hidden':''}>${options}</select>
+   <output aria-live="polite"></output></details>`;
+ }
+ function calculate(box){
+   const r=data.profissoes[box.dataset.row], target=box.querySelector('input'), out=box.querySelector('output');
+   if(!target.value||!target.validity.valid){out.textContent='Informe um inteiro entre 1 e 999.999.';return}
+   const yieldQty=r[7][box.querySelector('select').value][2];
+   const lots=Math.ceil(target.valueAsNumber/yieldQty);
+   const products=r[7].map(([,name,count])=>`${count*lots}× ${safe(name)}`).join(' · ');
+   const excess=lots*yieldQty-target.valueAsNumber;
+   out.innerHTML=`<p><b>${lots} ${lots===1?'lote':'lotes'} · ${lots*r[2]} XP</b></p><p>Produção: ${products}${excess?` · Sobra do produto escolhido: ${excess}`:''}</p><p>Materiais necessários</p>${materials(r,lots)}`;
+ }
+ dlg.addEventListener('toggle',e=>{
+   if(e.target.matches('.batch')&&e.target.open)calculate(e.target);
+ },true);
+ dlg.addEventListener('input',e=>{
+   const box=e.target.closest('.batch');if(box)calculate(box);
+ });
+ dlg.addEventListener('click',e=>{
+   const button=e.target.closest('[data-material]');if(!button)return;
+   const info=document.getElementById('infoDlg'), list=el('List'), scroll=list.scrollTop;
+   dlg.close();
+   const observer=new MutationObserver(()=>{
+     if(info.classList.contains('on'))return;
+     observer.disconnect();dlg.showModal();button.focus({preventScroll:true});list.scrollTop=scroll;
+   });
+   observer.observe(info,{attributes:true,attributeFilter:['class']});
+   openItem(button.dataset.material);
+ });
+ function setRoute(on){
+   route.setAttribute('aria-pressed',String(on));
+   route.textContent=on?'Ver catálogo':'Rota de evolução';
+   q.hidden=order.hidden=on;
+   if(on&&!prof.value)prof.value=names[0];
+   prof.options[0].disabled=on;
+   el('Help').textContent=on?'Escolha a profissão e seu nível. Cada etapa mostra quando uma nova opção supera a anterior em XP por ação, sem estimar custo ou tempo.':'Filtre pelo nível da profissão. Clique em um ingrediente para ver onde obtê-lo.';
+ }
+ route.onclick=()=>{setRoute(route.getAttribute('aria-pressed')!=='true');reset()};
+
+function draw(){
+ const n=level.valueAsNumber, terms=fold(q.value).trim().split(/\s+/);
+ const routing=!area&&route.getAttribute('aria-pressed')==='true';
+ const rows=routing?milestones(n):(area?data.areas:data.profissoes).filter(r=>{
+   if(area ? n>0&&(n<r[0]||n>r[1]) : (prof.value&&prof.value!==r[0])||(n>0&&r[1]>n))return false;
+   const text=fold(r.slice(0,6).join(' '));
+   return terms.every(t=>text.includes(t));
+ });
+ if(!routing)rows.sort((a,b)=>order.value==='nome'?a[area?2:3].localeCompare(b[area?2:3],'pt'):
+ area?a[0]-b[0]||a[1]-b[1]:order.value==='xp'?b[2]-a[2]:a[1]-b[1]||b[2]-a[2]);
+ const from=page*20, shown=rows.slice(from,from+20);
+ el('List').innerHTML=shown.map((r,i)=>{
+   const [a,b,c,d,e,f]=r.slice(0,6).map(safe);
+   if(area)return `<article><span>Nv ${a}–${b}</span><b>${c}</b><p>${d}</p></article>`;
+   const next=rows[from+i+1];
+   const stage=routing?`<p class="step">${n>=r[1]?'Etapa atual':'A partir do nível '+b} · ${next?'até o nível '+(next[1]-1):'maior XP por ação registrada'}</p>`:'';
+   const details=f==='Receita'?`<p>${materials(r,1)}</p><small>${e.split(' · Feito em: ').at(-1).replace(/ · [\d.]+ XP$/,'')}</small>${calculator(r)}`:e==='Coleta'?'':'<p>'+e+'</p>';
+   return `<article>${stage}<span>Nv ${b} · ${c} XP</span><b>${d}</b><p><small>${a} · ${f}</small></p>${details}</article>`;
+ }).join('')||'<p>Nenhum resultado. Limpe a busca ou ajuste o nível.</p>';
+ el('List').scrollTop=0;
+ el('Count').textContent=rows.length?`${from+1}–${from+shown.length} de ${rows.length}`:'0 resultados';
+ el('Prev').disabled=!page; el('Next').disabled=from+20>=rows.length;
+}
+function reset(){page=0;draw()}
+for(const field of [q,prof,level,order])field.oninput=reset;
+el('Prev').onclick=()=>{page--;draw()};el('Next').onclick=()=>{page++;draw()};
+el('Close').onclick=()=>dlg.close();
+document.addEventListener('click',ev=>{
+ const button=ev.target.closest('[data-guidebook]');if(!button)return;
+ area=button.dataset.guidebook==='areas';
+ el('Title').textContent=area?'Áreas de caça':'Profissões e receitas';
+ q.value=prof.value='';level.value=area?button.dataset.level||'':'';
+ q.placeholder=area?'Buscar área, inimigo ou chefe':'Produto, ingrediente, ferramenta ou estação';
+ setRoute(false);route.hidden=area;prof.hidden=area;order.replaceChildren(new Option('Por nível','nivel'),new Option('Por nome','nome'));
+ if(!area)order.add(new Option('Maior XP','xp'));
+ el('Help').textContent=area?'O nível filtra a faixa dos inimigos da área. Apague para ver todas. Fonte: banco oficial.':'Filtre pelo nível da profissão. Clique em um ingrediente para ver onde obtê-lo.';
+ reset();dlg.showModal();q.focus();
+});
+})();
+</script>
