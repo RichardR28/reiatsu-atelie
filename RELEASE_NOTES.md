@@ -1,3 +1,14 @@
+# Reiatsu Ateliê 1.23.0
+
+Atualizado para o jogo **0.1.63**, pelas notas oficiais.
+
+- **Atividades > Mapas novos**: 16 mapas, 2 masmorras, chefes, atividades diárias e Shunpo novos da 0.1.61.
+- **Guia de upar**: mostra quais mapas novos servem para o seu nível.
+- **Natal**: EXP em dobro até 29/12 (UTC) e o presente único por personagem.
+- **Relíquias**: explicação da Classificação I a VI.
+- **Itens**: fonte da Máscara Sem Rosto e dos selos de troca.
+- **Builds**: aviso nas formas que a 0.1.61 mexeu. Os números seguem os da 0.1.60, porque os novos ainda não foram divulgados.
+
 # Reiatsu Ateliê 1.22.0
 
 - **Builds com sustentação simulada**: cada build mostra quanto tempo aguenta a rotação, contando recargas, Reiryoku, Vigor e dreno, e quais técnicas segurar quando a reserva cai.

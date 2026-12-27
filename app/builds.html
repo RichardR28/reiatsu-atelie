@@ -261,14 +261,14 @@ html.emb .topbar+div header.top{padding-top:22px}
 <div class="forms" id="forms" role="group" aria-label="Forma ou Zanpakutō"></div>
 <h1 id="title">Carregando…</h1>
 <p class="blurb" id="blurb"></p>
-<p class="lead" id="lead"></p>
+<p class="lead" id="lead"></p><p id="aviso" style="margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(255,196,84,.13);font-size:14.5px;line-height:1.5;max-width:74ch"></p>
 <div class="pas" id="pas"></div>
 <div class="pas maes" id="maes" hidden></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <p class="why" id="why"></p>
 <div class="proto" id="proto"></div>
 <div class="loop" id="loop"></div>
-<p class="src">Dados tirados dos arquivos do jogo instalado (atualização de 10/12/2026). "1,0x" = 100% do dano da técnica, que cresce com o seu maior atributo.</p>
+<p class="src">Dados tirados dos arquivos do jogo instalado (versão 0.1.60, de 22/12/2026). "1,0x" = 100% do dano da técnica, que cresce com o seu maior atributo.</p>
 </div>
 </header>
 <nav class="scroll" aria-label="Seções">
@@ -455,6 +455,9 @@ const showForm=(id,keepTab)=>{F=D.find(f=>f.id===id)||D.find(f=>f.id==='fornicar
  document.title=`${F.nome} · Reiatsu Builds`;
  $('title').textContent=F.title;
  $('blurb').textContent=F.blurb;$('lead').innerHTML=F.lead;
+ const ZN=['zangetsu','senbonzakura','sode_no_shirayuki','zabimaru','hyorinmaru','kazeshini','ryujin_jakka','benihime','nozarashi','minazuki','shinso','gonryomaru'],FT=['yukio','jackie','tsukishima','giriko','moe','riruka','ginjo','ichigo'];
+ const AV=G==='shinigami'?(ZN.includes(F.id)?`O jogo está na 0.1.63 e esta página usa os números da 0.1.60. Desde a 0.1.61 esta Zanpakutō tem uma árvore própria de 18 nós (nível 37 a 98, grátis) e dois combos prontos: F → Espaço → G e ${F.id==='minazuki'?'K → Espaço → G':'K → Espaço → F'}. Os nós ainda não foram divulgados e não entram na build.${F.id==='senbonzakura'?' O gasto de pétalas e a redução no Shikai também mudaram.':''}`:''):G==='hollow'?'O jogo está na 0.1.63 e esta página usa os números da 0.1.60. A 0.1.61 encurtou a duração de técnicas Hollow (no máximo o dobro de antes da 0.1.57), então os tempos em segundos podem ser menores no jogo.':FT.includes(F.id)?'O jogo está na 0.1.63 e esta página usa os números da 0.1.60. A 0.1.61 rebalanceou esta classe, mas as notas oficiais não trazem os valores. Confira custo, recarga e dano na descrição do jogo.':'';
+ $('aviso').textContent=AV;$('aviso').hidden=!AV;
  $('tabs').innerHTML=Object.entries(F.rot).map(([k,v])=>`<button type="button" role="tab" id="tab-${k}" data-k="${k}" aria-selected="false">${esc(v.t)}</button>`).join('');
  renderBuild();
  $('conc').innerHTML=F.conceitos.map(([t,p,l])=>`<div class="box"><h3>${esc(t)}</h3><p>${esc(p)}</p>${l.length?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
